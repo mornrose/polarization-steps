@@ -1,0 +1,33 @@
+FourStep 0 'Grand.HodgeSignConclusion.Four.smul_mem_terms' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+FourCost 0 'Grand.HodgeSignConclusion.Four.Ladder.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+FourEnd 0 'Grand.HodgeSignConclusion.Four.Ladder.orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Four 0 Grand.HodgeSignConclusion.Four.orthogonal_of_steps {n : ℕ} {P : Type} [Grand.Limit.Classes n P] {z : P → ℝ} (hn : n ≠ 0)
+  (hz : Grand.Limit.IsConvex z) (z0 : ∀ (p : P), 0 ≤ z p) (zz : Grand.Limit.cls z * Grand.Limit.cls z = 0)
+  (𝓢 : ℕ → Grand.HodgeSignConclusion.Space P Grand.HodgeSignConclusion.nat) {ξ ζ : Grand.Limit.Class P}
+  (zξ : Grand.Limit.cls z * ξ = 0) (zζ : Grand.Limit.cls z * ζ = 0)
+  (pξ : Grand.HodgeSignConclusion.Poly (𝓢 0) n fun x => ξ) (pζ : Grand.HodgeSignConclusion.Poly (𝓢 0) n fun x => ζ)
+  (step :
+    ∀ j < 4,
+      ∀ᶠ (H₀ : ℕ → P → ℝ) in Grand.HodgeSignConclusion.large (𝓢 0),
+        ∀ (H : ℕ → P → ℝ),
+          Grand.HodgeSignConclusion.Std (𝓢 j) H →
+            (Grand.HodgeSignConclusion.StandardDivisorBound z 0 H₀ (𝓢 (j + 1)) fun i => Grand.Limit.cls (H i) * ξ) ∧
+              Grand.HodgeSignConclusion.StandardDivisorBound z 3 H₀ (𝓢 (j + 1)) fun i => Grand.Limit.cls (H i) * ζ)
+  (iso : Grand.Limit.num (ξ * star ξ) = 0) : Grand.Limit.num (ξ * ζ) = 0
+'Grand.HodgeSignConclusion.Four.orthogonal_of_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grand.HodgeSignConclusion.Four.original_interface' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+R11 0 'Grand.HodgeSignConclusion.R11.radius_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grand.HodgeSignConclusion.R11.keep_within' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grand.HodgeSignConclusion.R11.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grand.HodgeSignConclusion.R11.Chosen.repaired_above_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grand.HodgeSignConclusion.R11.Prefix.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grand.HodgeSignConclusion.R11.from_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+FrameFour 0 'Grand.HodgeSignConclusion.Frame.orthogonal_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+CompareFrame 0 Frame interface matches by definitional equality.
+

@@ -1,0 +1,215 @@
+Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+1 GaussianModel.AllRanks.Limit.BoundedFamilies OK
+2 GaussianModel.AllRanks.Limit.BoundedSums OK
+3 GaussianModel.AllRanks.Chain.RightDerivatives OK
+4 GaussianModel.AllRanks.Limit.Defs OK
+5 GaussianModel.AllRanks.RestrictionOfScalars.NumberFieldDatum OK
+6 GaussianModel.AllRanks.HodgeSign.BoundedFamilies OK
+7 GaussianModel.AllRanks.Limit.ConvexDivisors OK
+8 GaussianModel.AllRanks.RestrictionOfScalars.SelfDualBasis OK
+9 GaussianModel.AllRanks.Limit.DivisorNorms OK
+10 GaussianModel.AllRanks.HodgeSign.RegularDivisors OK
+11 GaussianModel.AllRanks.Limit.DivisorSizes OK
+12 GaussianModel.AllRanks.Limit.TameDivisors OK
+13 GaussianModel.AllRanks.TestFunctions.SchwartzSeminorms OK
+14 GaussianModel.AllRanks.Limit.TameSeries OK
+15 GaussianModel.Foundations.Flow.Defs OK
+16 GaussianModel.AllRanks.Limit.TameClasses OK
+17 GaussianModel.AllRanks.HodgeSign.ClassRules OK
+18 GaussianModel.AllRanks.HodgeSign.BoundedCombinations OK
+19 GaussianModel.Foundations.Flow.HaarVolume OK
+20 GaussianModel.AllRanks.HodgeSign.ComplexClasses OK
+21 GaussianModel.AllRanks.HodgeSign.PolarisationCost OK
+22 GaussianModel.Foundations.Flow.Constructions OK
+23 GaussianModel.AllRanks.HodgeSign.DivisorPolynomials OK
+24 GaussianModel.Foundations.Flow.LieNoSmallSubgroups OK
+25 GaussianModel.Foundations.Hecke.LFunctions.RapidDecay OK
+26 GaussianModel.Foundations.Ideles.Basic OK
+27 GaussianModel.Foundations.Hecke.LFunctions.Poisson OK
+28 GaussianModel.Foundations.Ideles.ArchimedeanComponents OK
+29 GaussianModel.RankTwo.Statement OK
+30 GaussianModel.Foundations.Ideles.Defs OK
+31 Polarization.Geometry.FourStep OK
+32 Polarization.Geometry.FourCost OK
+33 GaussianModel.Foundations.Ideles.FiniteCompletions OK
+34 Polarization.Geometry.FourEnd OK
+35 Polarization.Geometry.Four OK
+36 Polarization.Geometry.R11 OK
+37 GaussianModel.Foundations.Ideles.Adeles OK
+38 GaussianModel.RankTwo.Automorphic.Adelic.Ring OK
+39 GaussianModel.Foundations.Ideles.Volume OK
+40 GaussianModel.AllRanks.TestFunctions.Adeles OK
+41 GaussianModel.RankTwo.Automorphic.Adelic.Group OK
+42 GaussianModel.AllRanks.TestFunctions.AdelicVectors OK
+43 GaussianModel.Foundations.Ideles.Metric OK
+44 GaussianModel.AllRanks.TestFunctions.Basic OK
+45 GaussianModel.AllRanks.TestFunctions.Ideles OK
+46 GaussianModel.AllRanks.TestFunctions.Series OK
+47 GaussianModel.AllRanks.TestFunctions.LinearSubstitution OK
+48 GaussianModel.Foundations.Ideles.Main OK
+49 GaussianModel.AllRanks.TestFunctions.Operations OK
+50 GaussianModel.Foundations.Ideles.SiteEquidistribution OK
+51 GaussianModel.AllRanks.TestFunctions.Fourier OK
+52 GaussianModel.Foundations.Ideles.TestFunctions OK
+53 GaussianModel.RankTwo.Automorphic.Measure.Poisson.FundamentalDomain OK
+54 GaussianModel.Foundations.Ideles.Boxes OK
+55 GaussianModel.RankTwo.Automorphic.Measure.Poisson.ProductMeasure OK
+56 GaussianModel.RankTwo.Automorphic.WiltonBound.AdditiveCharacter OK
+57 GaussianModel.RankTwo.Automorphic.Measure.Poisson.StandardCharacter OK
+58 GaussianModel.RankTwo.Automorphic.Measure.Poisson.Defs OK
+59 GaussianModel.RankTwo.Automorphic.Measure.Poisson.FourierSeries OK
+60 GaussianModel.RankTwo.Automorphic.Measure.Poisson.MajorantEnvelope OK
+61 GaussianModel.RankTwo.Automorphic.Measure.Poisson.RapidDecay OK
+62 GaussianModel.RankTwo.Automorphic.Measure.Poisson.SummationFormula OK
+63 GaussianModel.RankTwo.Automorphic.Measure.Poisson.BasicFunctions OK
+64 GaussianModel.AllRanks.TestFunctions.AdeleComparison OK
+65 GaussianModel.AllRanks.TestFunctions.Poisson OK
+66 GaussianModel.AllRanks.TestFunctions.Defs OK
+67 GaussianModel.AllRanks.TestFunctions.PartitionOfUnity OK
+68 GaussianModel.AllRanks.Chain.AdelicBalls OK
+69 GaussianModel.AllRanks.Chain.Measures OK
+70 GaussianModel.AllRanks.Chain.Forms OK
+71 GaussianModel.AllRanks.Chain.Blocks.Bounded OK
+72 GaussianModel.AllRanks.Chain.Blocks.Bochner OK
+73 GaussianModel.AllRanks.Chain.Framed OK
+74 GaussianModel.AllRanks.Chain.Blocks.Haar OK
+75 GaussianModel.AllRanks.Chain.SmoothedBall OK
+76 GaussianModel.AllRanks.RestrictionOfScalars.Defs OK
+77 GaussianModel.AllRanks.Chain.Radii OK
+78 GaussianModel.AllRanks.Chain.GaussianKernel OK
+79 GaussianModel.AllRanks.Chain.Poisson OK
+80 GaussianModel.AllRanks.Chain.ClosedSubgroupLines OK
+81 GaussianModel.AllRanks.TestFunctions.WaveExpansion OK
+82 GaussianModel.AllRanks.Chain.Blocks.RationalSubspaces OK
+83 GaussianModel.AllRanks.Chain.Discrete OK
+84 GaussianModel.AllRanks.Chain.Green OK
+85 GaussianModel.AllRanks.TestFunctions.PartialIntegrals OK
+86 GaussianModel.AllRanks.Chain.Stabilizer OK
+87 GaussianModel.AllRanks.Chain.SharpLeg OK
+88 GaussianModel.AllRanks.Chain.SmoothedBallMeasure OK
+89 GaussianModel.AllRanks.Chain.SmoothedChainTime OK
+90 GaussianModel.AllRanks.Chain.Times OK
+91 GaussianModel.AllRanks.Chain.Mass OK
+92 GaussianModel.AllRanks.Chain.TimeIntegrals OK
+93 GaussianModel.AllRanks.Chain.Symmetry OK
+94 GaussianModel.AllRanks.Chain.FullBlock OK
+95 GaussianModel.AllRanks.Chain.GroupAction OK
+96 GaussianModel.AllRanks.Chain.Tube OK
+97 GaussianModel.AllRanks.Chain.Action OK
+98 GaussianModel.AllRanks.Chain.FullBallTransform OK
+99 GaussianModel.AllRanks.Chain.Defs OK
+100 GaussianModel.AllRanks.Limit.Chains OK
+101 GaussianModel.AllRanks.Chain.Fixed OK
+102 GaussianModel.AllRanks.Limit.StandingHypotheses OK
+103 GaussianModel.AllRanks.HodgeSign.StandardDivisors OK
+104 GaussianModel.AllRanks.HodgeSign.Primitive OK
+'Grand.HodgeSignConclusion.Frame.orthogonal_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+105 FrameFour OK
+Compiled 105 local modules
+replaying FrameFour
+replaying Polarization.Geometry.FourStep
+replaying Polarization.Geometry.FourCost
+replaying Polarization.Geometry.Four
+replaying Polarization.Geometry.FourEnd
+replaying Polarization.Geometry.R11
+replaying GaussianModel.AllRanks.Chain.TimeIntegrals
+replaying GaussianModel.AllRanks.Chain.Times
+replaying GaussianModel.AllRanks.Chain.SmoothedBall
+replaying GaussianModel.AllRanks.Chain.Defs
+replaying GaussianModel.AllRanks.Chain.GroupAction
+replaying GaussianModel.AllRanks.Chain.Discrete
+replaying GaussianModel.AllRanks.Chain.Poisson
+replaying GaussianModel.AllRanks.Chain.FullBlock
+replaying GaussianModel.AllRanks.Chain.Forms
+replaying GaussianModel.AllRanks.Chain.SharpLeg
+replaying GaussianModel.AllRanks.Chain.Symmetry
+replaying GaussianModel.AllRanks.Chain.Stabilizer
+replaying GaussianModel.AllRanks.Chain.Framed
+replaying GaussianModel.AllRanks.Chain.SmoothedChainTime
+replaying GaussianModel.AllRanks.Chain.Fixed
+replaying GaussianModel.AllRanks.Chain.FullBallTransform
+replaying GaussianModel.AllRanks.Chain.AdelicBalls
+replaying GaussianModel.AllRanks.Chain.SmoothedBallMeasure
+replaying GaussianModel.AllRanks.Chain.Measures
+replaying GaussianModel.AllRanks.Chain.ClosedSubgroupLines
+replaying GaussianModel.AllRanks.Chain.Action
+replaying GaussianModel.AllRanks.Chain.GaussianKernel
+replaying GaussianModel.AllRanks.Chain.Green
+replaying GaussianModel.AllRanks.Chain.Radii
+replaying GaussianModel.AllRanks.Chain.Tube
+replaying GaussianModel.AllRanks.Chain.Mass
+replaying GaussianModel.AllRanks.Chain.RightDerivatives
+replaying GaussianModel.AllRanks.Chain.Blocks.Haar
+replaying GaussianModel.AllRanks.Chain.Blocks.Bochner
+replaying GaussianModel.AllRanks.Chain.Blocks.RationalSubspaces
+replaying GaussianModel.AllRanks.Chain.Blocks.Bounded
+replaying GaussianModel.AllRanks.RestrictionOfScalars.Defs
+replaying GaussianModel.AllRanks.RestrictionOfScalars.SelfDualBasis
+replaying GaussianModel.AllRanks.RestrictionOfScalars.NumberFieldDatum
+replaying GaussianModel.AllRanks.TestFunctions.Fourier
+replaying GaussianModel.AllRanks.TestFunctions.Defs
+replaying GaussianModel.AllRanks.TestFunctions.LinearSubstitution
+replaying GaussianModel.AllRanks.TestFunctions.Poisson
+replaying GaussianModel.AllRanks.TestFunctions.Series
+replaying GaussianModel.AllRanks.TestFunctions.PartitionOfUnity
+replaying GaussianModel.AllRanks.TestFunctions.SchwartzSeminorms
+replaying GaussianModel.AllRanks.TestFunctions.Basic
+replaying GaussianModel.AllRanks.TestFunctions.PartialIntegrals
+replaying GaussianModel.AllRanks.TestFunctions.Operations
+replaying GaussianModel.AllRanks.TestFunctions.AdelicVectors
+replaying GaussianModel.AllRanks.TestFunctions.Adeles
+replaying GaussianModel.AllRanks.TestFunctions.AdeleComparison
+replaying GaussianModel.AllRanks.TestFunctions.WaveExpansion
+replaying GaussianModel.AllRanks.TestFunctions.Ideles
+replaying GaussianModel.AllRanks.Limit.Defs
+replaying GaussianModel.AllRanks.Limit.Chains
+replaying GaussianModel.AllRanks.Limit.BoundedSums
+replaying GaussianModel.AllRanks.Limit.StandingHypotheses
+replaying GaussianModel.AllRanks.Limit.TameDivisors
+replaying GaussianModel.AllRanks.Limit.DivisorNorms
+replaying GaussianModel.AllRanks.Limit.ConvexDivisors
+replaying GaussianModel.AllRanks.Limit.BoundedFamilies
+replaying GaussianModel.AllRanks.Limit.DivisorSizes
+replaying GaussianModel.AllRanks.Limit.TameSeries
+replaying GaussianModel.AllRanks.Limit.TameClasses
+replaying GaussianModel.AllRanks.HodgeSign.Primitive
+replaying GaussianModel.AllRanks.HodgeSign.StandardDivisors
+replaying GaussianModel.AllRanks.HodgeSign.ClassRules
+replaying GaussianModel.AllRanks.HodgeSign.BoundedCombinations
+replaying GaussianModel.AllRanks.HodgeSign.BoundedFamilies
+replaying GaussianModel.AllRanks.HodgeSign.DivisorPolynomials
+replaying GaussianModel.AllRanks.HodgeSign.RegularDivisors
+replaying GaussianModel.AllRanks.HodgeSign.PolarisationCost
+replaying GaussianModel.AllRanks.HodgeSign.ComplexClasses
+replaying GaussianModel.Foundations.Flow.Constructions
+replaying GaussianModel.Foundations.Flow.LieNoSmallSubgroups
+replaying GaussianModel.Foundations.Flow.Defs
+replaying GaussianModel.Foundations.Flow.HaarVolume
+replaying GaussianModel.Foundations.Hecke.LFunctions.Poisson
+replaying GaussianModel.Foundations.Hecke.LFunctions.RapidDecay
+replaying GaussianModel.Foundations.Ideles.ArchimedeanComponents
+replaying GaussianModel.Foundations.Ideles.Defs
+replaying GaussianModel.Foundations.Ideles.Metric
+replaying GaussianModel.Foundations.Ideles.TestFunctions
+replaying GaussianModel.Foundations.Ideles.FiniteCompletions
+replaying GaussianModel.Foundations.Ideles.Basic
+replaying GaussianModel.Foundations.Ideles.SiteEquidistribution
+replaying GaussianModel.Foundations.Ideles.Boxes
+replaying GaussianModel.Foundations.Ideles.Adeles
+replaying GaussianModel.Foundations.Ideles.Volume
+replaying GaussianModel.Foundations.Ideles.Main
+replaying GaussianModel.RankTwo.Automorphic.WiltonBound.AdditiveCharacter
+replaying GaussianModel.RankTwo.Automorphic.Adelic.Group
+replaying GaussianModel.RankTwo.Automorphic.Adelic.Ring
+replaying GaussianModel.RankTwo.Automorphic.Measure.Poisson.StandardCharacter
+replaying GaussianModel.RankTwo.Automorphic.Measure.Poisson.FundamentalDomain
+replaying GaussianModel.RankTwo.Automorphic.Measure.Poisson.ProductMeasure
+replaying GaussianModel.RankTwo.Automorphic.Measure.Poisson.Defs
+replaying GaussianModel.RankTwo.Automorphic.Measure.Poisson.FourierSeries
+replaying GaussianModel.RankTwo.Automorphic.Measure.Poisson.SummationFormula
+replaying GaussianModel.RankTwo.Automorphic.Measure.Poisson.RapidDecay
+replaying GaussianModel.RankTwo.Automorphic.Measure.Poisson.MajorantEnvelope
+replaying GaussianModel.RankTwo.Automorphic.Measure.Poisson.BasicFunctions
+replaying GaussianModel.RankTwo.Statement
+Replayed 105 local modules

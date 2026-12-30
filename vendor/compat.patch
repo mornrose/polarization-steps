@@ -1,0 +1,64 @@
+--- a/GaussianModel/AllRanks/HodgeSign/ComplexClasses.lean
++++ b/GaussianModel/AllRanks/HodgeSign/ComplexClasses.lean
+@@ -1,3 +1,4 @@
++-- Modified for Lean/Mathlib 4.37.1. See vendor/README.md and vendor/compat.patch.
+ import GaussianModel.AllRanks.HodgeSign.BoundedCombinations
+ 
+ namespace Grand.HodgeSignConclusion
+@@ -6,7 +7,7 @@
+ 
+ variable {n k : ℕ} {P : Type} [Classes n P] {H H' D D' : P → ℝ} {y : Class P}
+ 
+-def gen (H : P → ℝ) : Set (Class P) := cls '' {u | Dominates H u}
++noncomputable def gen (H : P → ℝ) : Set (Class P) := cls '' {u | Dominates H u}
+ 
+ theorem gen_mono (h : IsConvex fun p => H' p - H p) : gen H ⊆ gen H' := Set.image_mono fun _ d => Dominates.mono d h
+ 
+--- a/GaussianModel/AllRanks/HodgeSign/PolarisationCost.lean
++++ b/GaussianModel/AllRanks/HodgeSign/PolarisationCost.lean
+@@ -1,3 +1,4 @@
++-- Modified for Lean/Mathlib 4.37.1. See vendor/README.md and vendor/compat.patch.
+ import GaussianModel.AllRanks.HodgeSign.ComplexClasses
+ 
+ namespace Grand.HodgeSignConclusion
+@@ -6,7 +7,7 @@
+ 
+ variable {n j w : ℕ} {P : Type} [Classes n P] {z H H₀ H₁ H' H'' : P → ℝ} {y : Class P} {ε e d : ℝ}
+ 
+-def admissibleProducts (z : P → ℝ) (w : ℕ) (H₀ H' : P → ℝ) : Set (Class P) :=
++noncomputable def admissibleProducts (z : P → ℝ) (w : ℕ) (H₀ H' : P → ℝ) : Set (Class P) :=
+   {cls z} * (gen H' * gen H₀ ^ (n - 1)) ∪ cls '' {D | w = 3 ∧ Dominates H' D ∧ ∀ p, 0 ≤ D p ∧ D p ≤ z p} * gen H₀ ^ n
+ 
+ theorem auxiliary_mono (h : IsConvex fun p => H₁ p - H₀ p) (h' : IsConvex fun p => H'' p - H' p) : admissibleProducts z w H₀ H' ⊆ admissibleProducts z w H₁ H'' :=
+--- a/GaussianModel/AllRanks/Limit/BoundedFamilies.lean
++++ b/GaussianModel/AllRanks/Limit/BoundedFamilies.lean
+@@ -1,3 +1,4 @@
++-- Modified for Lean/Mathlib 4.37.1. See vendor/README.md and vendor/compat.patch.
+ import Mathlib.Analysis.SpecialFunctions.Pow.Real
+ import Mathlib.Analysis.SpecialFunctions.Sqrt
+ import Mathlib.Tactic.FunProp
+@@ -260,7 +261,7 @@
+ @[fun_prop] protected theorem Bounded.big (ha : Bounded R a) : Bounded R fun i => big (a i) := (Bounded.const 2).max ha.abs
+ 
+ @[fun_prop] theorem Bounded.sqrt (ha : Bounded R a) : Bounded R fun i => √(a i) :=
+-  ha.big.of_nonneg (fun _ => Real.sqrt_nonneg _) fun i => Real.sqrt_le_iff.2 ⟨(big_pos _).le, (le_big _).trans (le_self_pow₀ (one_le_big _) two_ne_zero)⟩
++  ha.big.of_nonneg (fun _ => Real.sqrt_nonneg _) fun _ => Real.sqrt_le_iff.2 ⟨(big_pos _).le, (le_big _).trans (le_self_pow₀ (one_le_big _) two_ne_zero)⟩
+ 
+ theorem Bounded.rpow (ha : Bounded R a) {s : ℝ} (hs : 0 ≤ s) : Bounded R fun i => a i ^ s :=
+   (ha.big.pow ⌈s⌉₊).of_abs_le fun i => (Real.abs_rpow_le_abs_rpow _ _).trans <| (Real.rpow_le_rpow (abs_nonneg _) (abs_le_big _) hs).trans <| by
+--- a/GaussianModel/AllRanks/Limit/TameDivisors.lean
++++ b/GaussianModel/AllRanks/Limit/TameDivisors.lean
+@@ -1,3 +1,4 @@
++-- Modified for Lean/Mathlib 4.37.1. See vendor/README.md and vendor/compat.patch.
+ import GaussianModel.AllRanks.Limit.DivisorNorms
+ import GaussianModel.AllRanks.Limit.DivisorSizes
+ 
+@@ -120,7 +121,7 @@
+ theorem mul_const (h : BoundedTame R u) (hc : Bounded R c) : BoundedTame R fun i p => u i p * c i := (h.mul hc).congr fun _ _ => mul_comm ..
+ protected theorem div (h : BoundedTame R u) (hc : Bounded R fun i => (c i)⁻¹) : BoundedTame R fun i p => u i p / c i := by
+   simpa only [div_eq_mul_inv] using h.mul_const hc
+-protected theorem star (h : BoundedTame R u) : BoundedTame R fun i p => conj (u i p) := h.map conjAe.toLinearMap
++protected theorem star (h : BoundedTame R u) : BoundedTame R fun i p => conj (u i p) := h.map (conjAe (K := 𝕜)).toLinearMap
+ protected theorem re {u : ι → P → ℂ} (h : BoundedTame R u) : BoundedTame R fun i p => (u i p).re := h.map Complex.reLm
+ protected theorem im {u : ι → P → ℂ} (h : BoundedTame R u) : BoundedTame R fun i p => (u i p).im := h.map Complex.imLm
+ 

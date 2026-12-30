@@ -1,0 +1,135 @@
+Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+WeilPolar.atLeastFive ['Classical.choice', 'Quot.sound', 'propext']
+WeilPolar.fiveBound ['Classical.choice', 'Quot.sound', 'propext']
+WeilPolar.fiveAttained ['Classical.choice', 'Quot.sound', 'propext']
+WeilPolar.fourIff ['Classical.choice', 'Quot.sound', 'propext']
+WeilScaled.scaled_four_iff ['Classical.choice', 'Quot.sound', 'propext']
+WeilScaled.example_4 ['Classical.choice', 'Quot.sound', 'propext']
+WeilFrontier.min_formula ['Classical.choice', 'Quot.sound', 'propext']
+WeilFrontier.frontier ['Classical.choice', 'Quot.sound', 'propext']
+WeilFrontier.strict_frontier ['Classical.choice', 'Quot.sound', 'propext']
+WeilFrontier.four_boundary ['Classical.choice', 'Quot.sound', 'propext']
+WeilFrontier.six_unscaled ['Classical.choice', 'Quot.sound', 'propext']
+Polarization.R10.sharp ['Classical.choice', 'Quot.sound', 'propext']
+Polarization.R10.required_jump ['Classical.choice', 'Quot.sound', 'propext']
+Polarization.R10.minimum ['Classical.choice', 'Quot.sound', 'propext']
+Polarization.R10.boundary ['Classical.choice', 'Quot.sound', 'propext']
+Polarization.R10.endpoints ['Classical.choice', 'Quot.sound', 'propext']
+scalar: 6 compiled, 16 axiom reports
+replaying Polarization.Scalar.Scaled
+replaying Polarization.Scalar.Example
+replaying Polarization.Scalar.Complete
+replaying Polarization.Scalar.Frontier
+replaying Polarization.Scalar.R10
+replaying Polarization.Scalar.Polar
+scalar: 6 kernel replays completed
+WeilPolar.atLeastFive ['Classical.choice', 'Quot.sound', 'propext']
+WeilPolar.fiveBound ['Classical.choice', 'Quot.sound', 'propext']
+WeilPolar.fiveAttained ['Classical.choice', 'Quot.sound', 'propext']
+WeilPolar.fourIff ['Classical.choice', 'Quot.sound', 'propext']
+WeilScaled.scaled_four_iff ['Classical.choice', 'Quot.sound', 'propext']
+WeilScaled.example_4 ['Classical.choice', 'Quot.sound', 'propext']
+WeilFrontier.min_formula ['Classical.choice', 'Quot.sound', 'propext']
+WeilFrontier.frontier ['Classical.choice', 'Quot.sound', 'propext']
+WeilFrontier.strict_frontier ['Classical.choice', 'Quot.sound', 'propext']
+WeilFrontier.four_boundary ['Classical.choice', 'Quot.sound', 'propext']
+WeilFrontier.six_unscaled ['Classical.choice', 'Quot.sound', 'propext']
+Grand.HodgeSignConclusion.Four.smul_mem_terms ['Classical.choice', 'Quot.sound', 'propext']
+Grand.HodgeSignConclusion.Four.Ladder.cost ['Classical.choice', 'Quot.sound', 'propext']
+Grand.HodgeSignConclusion.Four.Ladder.orthogonal ['Classical.choice', 'Quot.sound', 'propext']
+Grand.HodgeSignConclusion.Four.orthogonal_of_steps ['Classical.choice', 'Quot.sound', 'propext']
+Grand.HodgeSignConclusion.Four.original_interface ['Classical.choice', 'Quot.sound', 'propext']
+Definitionally equal interface types
+Polarization.R10.sharp ['Classical.choice', 'Quot.sound', 'propext']
+Polarization.R10.required_jump ['Classical.choice', 'Quot.sound', 'propext']
+Polarization.R10.minimum ['Classical.choice', 'Quot.sound', 'propext']
+Polarization.R10.boundary ['Classical.choice', 'Quot.sound', 'propext']
+Polarization.R10.endpoints ['Classical.choice', 'Quot.sound', 'propext']
+Grand.HodgeSignConclusion.R09.presentations ['Classical.choice', 'Quot.sound', 'propext']
+Grand.HodgeSignConclusion.R09.inverse_bound ['Classical.choice', 'Quot.sound', 'propext']
+Grand.HodgeSignConclusion.R09.extend ['Classical.choice', 'Quot.sound', 'propext']
+Grand.HodgeSignConclusion.R09.sign_within_cap ['Classical.choice', 'Quot.sound', 'propext']
+Grand.HodgeSignConclusion.R09.uniform ['Classical.choice', 'Quot.sound', 'propext']
+Grand.HodgeSignConclusion.R09.negligible_defects ['Classical.choice', 'Quot.sound', 'propext']
+Grand.HodgeSignConclusion.R11.radius_spec ['Classical.choice', 'Quot.sound', 'propext']
+Grand.HodgeSignConclusion.R11.keep_within ['Classical.choice', 'Quot.sound', 'propext']
+Grand.HodgeSignConclusion.R11.simultaneous ['Classical.choice', 'Quot.sound', 'propext']
+Grand.HodgeSignConclusion.R11.Chosen.repaired_above_base ['Classical.choice', 'Quot.sound', 'propext']
+Grand.HodgeSignConclusion.R11.Prefix.finish ['Classical.choice', 'Quot.sound', 'propext']
+Grand.HodgeSignConclusion.R11.from_steps ['Classical.choice', 'Quot.sound', 'propext']
+Polarization.same_schedule ['propext']
+Polarization.R10.ratio ['Classical.choice', 'Quot.sound', 'propext']
+full: 30 compiled, 35 axiom reports
+replaying Polarization.Scalar.Scaled
+replaying Polarization.Scalar.Example
+replaying Polarization.Scalar.Complete
+replaying Polarization.Scalar.Frontier
+replaying Polarization.Scalar.R10
+replaying Polarization.Scalar.Polar
+replaying Polarization.Geometry.FourStep
+replaying Polarization.Geometry.FourCost
+replaying Polarization.Geometry.Four
+replaying Polarization.Geometry.FourEnd
+replaying Polarization.Geometry.R09
+replaying Polarization.Geometry.R11
+replaying Polarization.Geometry.FourType
+replaying Polarization
+replaying GaussianModel.AllRanks.Limit.Defs
+replaying GaussianModel.AllRanks.Limit.BoundedSums
+replaying GaussianModel.AllRanks.Limit.TameDivisors
+replaying GaussianModel.AllRanks.Limit.DivisorNorms
+replaying GaussianModel.AllRanks.Limit.ConvexDivisors
+replaying GaussianModel.AllRanks.Limit.BoundedFamilies
+replaying GaussianModel.AllRanks.Limit.DivisorSizes
+replaying GaussianModel.AllRanks.Limit.TameSeries
+replaying GaussianModel.AllRanks.Limit.TameClasses
+replaying GaussianModel.AllRanks.HodgeSign.ClassRules
+replaying GaussianModel.AllRanks.HodgeSign.BoundedCombinations
+replaying GaussianModel.AllRanks.HodgeSign.BoundedFamilies
+replaying GaussianModel.AllRanks.HodgeSign.DivisorPolynomials
+replaying GaussianModel.AllRanks.HodgeSign.RegularDivisors
+replaying GaussianModel.AllRanks.HodgeSign.PolarisationCost
+replaying GaussianModel.AllRanks.HodgeSign.ComplexClasses
+full: 30 kernel replays completed
+Grand.HodgeSignConclusion.Four.smul_mem_terms ['Classical.choice', 'Quot.sound', 'propext']
+Grand.HodgeSignConclusion.Four.Ladder.cost ['Classical.choice', 'Quot.sound', 'propext']
+Grand.HodgeSignConclusion.R09.presentations ['Classical.choice', 'Quot.sound', 'propext']
+Grand.HodgeSignConclusion.R09.inverse_bound ['Classical.choice', 'Quot.sound', 'propext']
+Grand.HodgeSignConclusion.R09.extend ['Classical.choice', 'Quot.sound', 'propext']
+Grand.HodgeSignConclusion.R09.sign_within_cap ['Classical.choice', 'Quot.sound', 'propext']
+Grand.HodgeSignConclusion.R09.uniform ['Classical.choice', 'Quot.sound', 'propext']
+Grand.HodgeSignConclusion.R09.negligible_defects ['Classical.choice', 'Quot.sound', 'propext']
+Grand.HodgeSignConclusion.Four.Ladder.orthogonal ['Classical.choice', 'Quot.sound', 'propext']
+Grand.HodgeSignConclusion.Four.orthogonal_of_steps ['Classical.choice', 'Quot.sound', 'propext']
+Grand.HodgeSignConclusion.Four.original_interface ['Classical.choice', 'Quot.sound', 'propext']
+Grand.HodgeSignConclusion.R11.radius_spec ['Classical.choice', 'Quot.sound', 'propext']
+Grand.HodgeSignConclusion.R11.keep_within ['Classical.choice', 'Quot.sound', 'propext']
+Grand.HodgeSignConclusion.R11.simultaneous ['Classical.choice', 'Quot.sound', 'propext']
+Grand.HodgeSignConclusion.R11.Chosen.repaired_above_base ['Classical.choice', 'Quot.sound', 'propext']
+Grand.HodgeSignConclusion.R11.Prefix.finish ['Classical.choice', 'Quot.sound', 'propext']
+Grand.HodgeSignConclusion.R11.from_steps ['Classical.choice', 'Quot.sound', 'propext']
+isolated: 22 compiled, 17 axiom reports
+replaying Polarization.Geometry.FourStep
+replaying Polarization.Geometry.FourCost
+replaying Polarization.Geometry.Four
+replaying Polarization.Geometry.FourEnd
+replaying Polarization.Geometry.R09
+replaying Polarization.Geometry.R11
+replaying GaussianModel.AllRanks.Limit.Defs
+replaying GaussianModel.AllRanks.Limit.BoundedSums
+replaying GaussianModel.AllRanks.Limit.TameDivisors
+replaying GaussianModel.AllRanks.Limit.DivisorNorms
+replaying GaussianModel.AllRanks.Limit.ConvexDivisors
+replaying GaussianModel.AllRanks.Limit.BoundedFamilies
+replaying GaussianModel.AllRanks.Limit.DivisorSizes
+replaying GaussianModel.AllRanks.Limit.TameSeries
+replaying GaussianModel.AllRanks.Limit.TameClasses
+replaying GaussianModel.AllRanks.HodgeSign.ClassRules
+replaying GaussianModel.AllRanks.HodgeSign.BoundedCombinations
+replaying GaussianModel.AllRanks.HodgeSign.BoundedFamilies
+replaying GaussianModel.AllRanks.HodgeSign.DivisorPolynomials
+replaying GaussianModel.AllRanks.HodgeSign.RegularDivisors
+replaying GaussianModel.AllRanks.HodgeSign.PolarisationCost
+replaying GaussianModel.AllRanks.HodgeSign.ComplexClasses
+isolated: 22 kernel replays completed

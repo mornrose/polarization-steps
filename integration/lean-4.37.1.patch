@@ -1,0 +1,588 @@
+--- a/GaussianModel/AllRanks/Chain/Blocks/Bounded.lean
++++ b/GaussianModel/AllRanks/Chain/Blocks/Bounded.lean
+@@ -13,14 +13,16 @@
+ 
+ theorem decay_pos (k) (u : Euc ι) : 0 < decay k u := by unfold decay; positivity
+ 
+-@[fun_prop] theorem continuous_decay (k) : Continuous (decay (ι := ι) k) := .inv₀ (by fun_prop) fun _ => by positivity
++@[fun_prop] theorem continuous_decay (k) : Continuous (decay (ι := ι) k) := by
++  unfold decay
++  exact (show Continuous (fun u : Euc ι => (1 + ‖u‖)^k) by fun_prop).inv₀ (fun _ => by positivity)
+ 
+ theorem integrable_decay : Integrable (decay (ι := ι) (Fintype.card ι + 1)) := by
+   refine (integrable_one_add_norm (E := Euc ι) (r := (Fintype.card ι + 1 : ℕ)) (by simp)).congr (.of_forall fun u => ?_)
+   exact (Real.rpow_neg (by positivity) _).trans (by rw [Real.rpow_natCast, decay])
+ 
+ theorem abs_le_decay (φ : Test ι ℝ) (k x) : |φ x| ≤ φ.seminorm k * decay k (real x) :=
+-  (le_div_iff₀' (by positivity)).2 (φ.le_seminorm k x)
++  (le_mul_inv_iff₀' (show 0 < (1 + ‖real x‖)^k by positivity)).2 (φ.le_seminorm k x)
+ 
+ variable (ι) in
+ theorem exists_lintegral_decay_le {r : ℝ} (p : 0 < r) (k : ℕ) : ∃ A ≠ ∞, ∀ (μ : Measure (ι → 𝔸)) [SFinite μ] (C),
+--- a/GaussianModel/AllRanks/Chain/Blocks/Haar.lean
++++ b/GaussianModel/AllRanks/Chain/Blocks/Haar.lean
+@@ -5,7 +5,7 @@
+ namespace Grand.Chain.Blocks
+ 
+ open MeasureTheory Filter Topology 𝔸 Set Matrix
+-open scoped ENNReal
++open scoped ENNReal Pointwise
+ 
+ section
+ 
+--- a/GaussianModel/AllRanks/Chain/Blocks/RationalSubspaces.lean
++++ b/GaussianModel/AllRanks/Chain/Blocks/RationalSubspaces.lean
+@@ -64,7 +64,7 @@
+   simp only [Measure.smul_apply, Measure.map_apply continuous_real.measurable measurableSet_closedBall,
+     Measure.map_apply (f := V.subtype) measurable_subtype_coe measurableSet_closedBall, Measure.restrict_apply (continuous_real.measurable measurableSet_closedBall)] at this
+   rw [mul_right_comm, mul_assoc, ← Measure.addHaar_closedBall _ 0 r]
+-  refine .trans (measure_congr (h.ae_mem.mono fun z m => propext ?_)) this
++  refine .trans (measure_congr (h.ae_mem.mono fun z m => ?_)) this
+   exact ⟨fun b => ⟨mem_closedBall_zero_iff.2 b.1, s z m b, b.2⟩, fun b => ⟨mem_closedBall_zero_iff.1 b.1, b.2.2⟩⟩
+ 
+ theorem IsHaar.eq_zero_of_prime (h : IsHaar H.toAddSubgroup μ) {m : ℝ} (e : ∀ k : ℕ, k ≠ 0 → μ = ENNReal.ofReal (k ^ m) • μ.map ((k : ℚ) • ·)) {p : ℕ}
+@@ -85,7 +85,7 @@
+   obtain rfl : m = d := by
+     obtain ⟨R, r, s, i⟩ := key pp.ne_zero
+     rw [← Real.rpow_natCast, Real.rpow_right_inj (mod_cast pp.pos) (mod_cast pp.ne_one)] at i
+-    refine i.1 (measure_congr (h.ae_mem.mono fun z m => propext ⟨fun b => ⟨b.1, lattice_le_one b.2⟩, fun b => ⟨b.1, no _ b.2 ?_⟩⟩))
++    refine i.1 (measure_congr (h.ae_mem.mono fun z m => ⟨fun b => ⟨b.1, lattice_le_one b.2⟩, fun b => ⟨b.1, no _ b.2 ?_⟩⟩))
+     simpa only [← vec_sub, sub_self, sub_zero] using H.sub_mem (x := vec (real z) (𝔸.finite z)) m ((mem_realPart h.isClosed).1 (s z m b))
+   refine ⟨rfl, fun y m => ?_⟩
+   obtain ⟨D, n, l⟩ := (divisible_ne_zero.and (eventually_mem_lattice y)).exists
+@@ -144,7 +144,7 @@
+     choose w m e using this
+     refine ⟨.of fun i a => ⟨_, mem_lattice_one.1 (m (Pi.single i 1)) a⟩, ?_⟩
+     ext i k
+-    simpa [mul_apply, vecMul, dotProduct, Pi.single_apply, one_apply, eq_comm, apply_ite Subtype.val] using congrFun (e (Pi.single i 1)) k
++    simpa [Matrix.mul_apply, vecMul, dotProduct, Pi.single_apply, Matrix.one_apply, eq_comm, apply_ite Subtype.val] using congrFun (e (Pi.single i 1)) k
+   refine fun v => (isCompact_lattice.image (continuous_id.matrix_vecMul continuous_const)).isClosed.closure_subset (mem_closure_iff_nhds_zero.2 fun U o => ?_)
+   obtain ⟨N, n, s⟩ := (divisible_ne_zero.and (eventually_lattice_subset o)).exists
+   have this (a i) : ∃ m : ℤ, (g a i).1 - m ∈ multiples N := by simpa using exists_int_sub_mem (mem_multiples_one.2 (g a i).2) n
+--- a/GaussianModel/AllRanks/Chain/Discrete.lean
++++ b/GaussianModel/AllRanks/Chain/Discrete.lean
+@@ -31,7 +31,7 @@
+   rw [← preimage_above a, ← Measure.map_apply (by fun_prop) (isCompact_above x).measurableSet, i u m]
+ 
+ theorem measure_above_eq_zero (a : ∀ᵐ u ∂ν, u ∈ H) (m : x ∉ N.image H) : ν (above N x) = 0 :=
+-  measure_mono_null (fun u b c => m (mem_image_iff_above.2 ⟨u, c, b⟩)) (ae_iff.1 a)
++  measure_mono_null (t := {u | u ∉ H}) (fun u b c => m (mem_image_iff_above.2 ⟨u, c, b⟩)) (ae_iff.1 a)
+ 
+ variable (N) in
+ theorem isClosed_image (c : IsClosed (H : Set (Fin n → 𝔸))) : IsClosed (N.image H : Set (N.Point n)) := by
+@@ -101,7 +101,7 @@
+ theorem integrable (h : IsClosedWithoutLine H) [IsFiniteMeasureOnCompacts ν] (a : ∀ᵐ u ∂ν, u ∈ H) (i : ∀ u ∈ H, ν.map (u + ·) = ν) (F : N.Fits f)
+     (s : Summable fun x : N.image H => f (N.point x)) : Integrable f ν := by
+   have : Countable (N.image H) := h.countable N
+-  refine (integrableOn_iUnion_of_summable_integral_norm (fun x => ?_) ?_).integrable_of_ae_notMem_eq_zero (ae_eq_zero a F)
++  refine (integrableOn_iUnion_of_summable_integral_norm (f := f) (μ := ν) (s := fun x : N.image H => above N x.1) (fun x => ?_) ?_).integrable_of_ae_notMem_eq_zero (ae_eq_zero a F)
+   · exact (integrableOn_const (isCompact_above _).measure_ne_top).congr_fun (eqOn_above F _).symm (isCompact_above _).measurableSet
+   · refine (s.norm.mul_left (ν.real (box 0 N.mod))).congr fun x => ?_
+     rw [integral_above (f := (‖f ·‖)) ⟨fun z => F.1 (by simpa using z), fun a b => by rw [F.2 a b]⟩, Measure.real, Measure.real, measure_above i x.2]
+--- a/GaussianModel/AllRanks/Chain/GaussianKernel.lean
++++ b/GaussianModel/AllRanks/Chain/GaussianKernel.lean
+@@ -29,14 +29,14 @@
+   have o : Aᵀ * P * A = 1 := mul_eq_one_comm.1 ((Matrix.mul_assoc A Aᵀ P).symm.trans e)
+   have d : A.det ^ 2 * P.det = 1 := by simpa [sq] using congrArg det e
+   have z : A.det ≠ 0 := fun z => by simp [z] at d
+-  have := integral_map (μ := volume) (toLin' A).continuous_of_finiteDimensional.aemeasurable
++  have := integral_map (μ := volume) A.mulVecLin.continuous_of_finiteDimensional.aemeasurable
+     (f := fun x : Fin n → ℝ => exp (-π * (x ⬝ᵥ P *ᵥ x)) * f (WithLp.toLp 2 x)) (Continuous.aestronglyMeasurable (by fun_prop))
+   rw [map_matrix_volume_pi_eq_smul_volume_pi z, integral_smul_measure, ENNReal.toReal_ofReal (abs_nonneg _)] at this
+   rw [eq_inv_of_mul_eq_one_right d, ← inv_pow, sqrt_sq_eq_abs, ← Complex.real_smul, this, show A * Aᵀ = A * 1 * Aᵀ by simp, ← map_gauss .one,
+     integral_map (LinearMap.continuous_of_finiteDimensional _).aemeasurable c.aestronglyMeasurable, gauss_one,
+     integral_withDensity_eq_integral_toReal_smul (by fun_prop) (by simp), integral_toLp]
+   congr with x
+-  rw [toLin'_apply, ENNReal.toReal_ofReal (exp_pos _).le, show A *ᵥ x ⬝ᵥ P *ᵥ A *ᵥ x = x ⬝ᵥ (Aᵀ * P * A) *ᵥ x by
++  rw [mulVecLin_apply, ENNReal.toReal_ofReal (exp_pos _).le, show A *ᵥ x ⬝ᵥ P *ᵥ A *ᵥ x = x ⬝ᵥ (Aᵀ * P * A) *ᵥ x by
+     rw [← mulVec_mulVec, ← mulVec_mulVec, dotProduct_mulVec x, vecMul_transpose], o, one_mulVec, EuclideanSpace.real_norm_sq_eq]
+   simp only [sq]; rfl
+ 
+@@ -110,6 +110,7 @@
+   have := congrArg (fun M => (M *ᵥ Sum.elim t 0) ∘ .inl) e'
+   simpa [← mulVec_mulVec, fromBlocks_mulVec q, neg_mulVec, y, Q.dotProduct_mulVec_zero_iff.1 x] using this.symm
+ 
++set_option maxHeartbeats 250000 in
+ theorem integral_kernel_of_posDef (d : IsDual F F') (p : F.q.PosDef) (h : 𝓢(Euc (Fin n), ℂ)) (η) :
+     0 < F.block.det ∧ √F.block.det * ∫ t, ec (η ⬝ᵥ t) * kernel F t (𝓕 h : 𝓢(_, ℂ)) = kernel F' η h := by
+   obtain ⟨r, R, e⟩ : ∃ r : Matrix _ _ ℝ, r.PosSemidef ∧ F.q * r = 1 := ⟨_, p.inv.posSemidef, mul_nonsing_inv _ p.det_pos.ne'.isUnit⟩
+@@ -132,15 +133,22 @@
+       ∫ ξ : Euc (Fin n), exp (-π * ((η - F.gᵀ *ᵥ ξ) ⬝ᵥ r *ᵥ (η - F.gᵀ *ᵥ ξ))) * (exp (-π * (ξ ⬝ᵥ F.q' *ᵥ ξ)) * h ξ) := by
+     simp only [kernel_fourier, ← integral_const_mul (ec _)]
+     rw [integral_integral_swap, ← integral_const_mul]
+-    · congr with ξ; rw [← four, mul_assoc, ← integral_mul_const]; congr 2 with t
++    · refine integral_congr_ae (.of_forall fun ξ => ?_)
++      dsimp only
++      rw [← four, mul_assoc, ← integral_mul_const]
++      apply congrArg (_ * ·)
++      refine integral_congr_ae (.of_forall fun t => ?_)
++      dsimp only
+       rw [sub_dotProduct, mulVec_transpose, ← dotProduct_mulVec, sub_eq_add_neg, additiveCharacter_add₂]; ring
+     refine (i.mul_prod h.integrable).mono (Continuous.aestronglyMeasurable (by unfold quad; fun_prop)) (.of_forall fun x => ?_)
+     simp only [Function.uncurry, norm_mul, GaussianFoundations.HeckeCharacters₂.norm_additiveCharacter₂, one_mul]; grw [norm_weight_le F.q'_nonneg, one_mul]
+   rw [det, mul_comm F.q.det, sqrt_mul pP.det_nonneg, Complex.ofReal_mul, mul_assoc, A, kernel, integral_gauss F'.q'_nonneg s (by fun_prop), mul_left_comm,
+     ← integral_const_mul (exp _ : ℂ), ← integral_add_left_eq_self _ (F'.pos η), integral_toLp]
+-  congr 2 with x
++  apply congrArg (_ * ·)
++  refine integral_congr_ae (.of_forall fun x => ?_)
++  dsimp only
+   simp only [← mul_assoc, ← Complex.ofReal_mul, ← exp_add, ← mul_add, pos_apply, WithLp.ofLp_add]
+-  congr 4
++  apply congrArg (fun r : ℝ => (↑(exp (-π * r)) : ℂ) * _)
+   have sym {S : Matrix (Fin n) (Fin n) ℝ} (h : S.PosSemidef) (x y) : x ⬝ᵥ S *ᵥ y = y ⬝ᵥ S *ᵥ x := by
+     rw [dotProduct_mulVec, ← mulVec_transpose, show Sᵀ = S from h.1, dotProduct_comm]
+   have B (ξ) : (η - F.gᵀ *ᵥ ξ) ⬝ᵥ r *ᵥ (η - F.gᵀ *ᵥ ξ) + ξ ⬝ᵥ F.q' *ᵥ ξ = η ⬝ᵥ r *ᵥ η - 2 * (ξ ⬝ᵥ P *ᵥ F'.g *ᵥ η) + ξ ⬝ᵥ P *ᵥ ξ := by
+--- a/GaussianModel/AllRanks/Chain/Green.lean
++++ b/GaussianModel/AllRanks/Chain/Green.lean
+@@ -182,9 +182,9 @@
+   obtain ⟨k, C, p, a⟩ := key c
+   obtain ⟨k', C', p', b⟩ := key c.mirror
+   obtain ⟨l, D, q, d⟩ := Test.sobolev_le (Fin n) k'
+-  refine ⟨max k l, (C + C' * D) * N ^ max k l, fun φ v => (abs_add_le _ _).trans ?_⟩
++  refine ⟨max k l, (C + C' * D) * N ^ max k l, fun φ v => (abs_add_le (c.upto 0 φ) (c.mirror.upto 0 (Test.mirror φ))).trans ?_⟩
+   have B : (Test.mirror φ).gauge k' ≤ D * φ.gauge l := (le_max_right _ _).trans (d φ)
+-  grw [a φ v, LinearMap.comp_apply, b _ ((Test.level_mirror_dvd φ).trans v), B, φ.gauge_mono (le_max_left k l), φ.gauge_mono (le_max_right k l),
++  grw [a φ v, b _ ((Test.level_mirror_dvd φ).trans v), B, φ.gauge_mono (le_max_left k l), φ.gauge_mono (le_max_right k l),
+     Test.gauge_le (k := max k l) v h le_rfl]
+   apply le_of_eq; ring
+ 
+--- a/GaussianModel/AllRanks/Chain/GroupAction.lean
++++ b/GaussianModel/AllRanks/Chain/GroupAction.lean
+@@ -29,16 +29,18 @@
+     ∃ b' : BlurredBall n j, b'.q' ≠ 0 ∧ ∀ a, (b'.flow a).measure = (b.flow a).measure.map (g.1 *ᵥ ·) := by
+   let f := (finiteGL g).1.mulVecLin.restrictScalars ℚ ∘ₗ b.fin
+   let Λ := ((lattice (Fin n) 1).comap f.toAddMonoidHom).toIntSubmodule
+-  have : Λ.IsLattice ℚ := by
+-    refine ⟨?_, eq_top_iff.2 fun t _ => ?_⟩
++  have : Λ.IsFullLattice ℚ := by
++    refine {toIsLattice := Submodule.IsLattice.of_fg ℚ ?_, span_eq_top := eq_top_iff.2 fun t _ => ?_}
+     · obtain ⟨N, h⟩ := (eventually_subset_lattice ((isCompact_lattice (q := 1)).image (continuous_const.matrix_mulVec continuous_id : Continuous ((finiteGL g)⁻¹.1 *ᵥ ·)))).exists
+       refine (Submodule.fg_range ((N : ℚ)⁻¹ • (Algebra.linearMap ℤ ℚ).compLeft (Fin j))).of_le fun t m => ?_
+       exact (b.fin_mem_lattice.1 (h _ ⟨(finiteGL g).1 *ᵥ b.fin t, m, by simp only [id, mulVec_mulVec, Units.inv_mul, one_mulVec]⟩)).imp fun _ => Eq.symm
+     obtain ⟨N, o, h⟩ := (divisible_ne_zero.and (eventually_mem_lattice (f t))).exists
+     exact (Submodule.smul_mem_iff _ (Nat.cast_ne_zero (R := ℚ).2 o)).1 <| Submodule.subset_span <|
+       show f _ ∈ lattice _ 1 by simpa [o] using smul_mem_lattice N h
++  have := Submodule.IsLattice.free ℚ Λ
++  have := Submodule.IsLattice.finite ℚ Λ
+   let B : Module.Basis (Fin j) ℤ Λ := Module.finBasisOfFinrankEq ℤ Λ (by simpa using Submodule.IsLattice.finrank_of_pi ℚ Λ)
+-  let e := (B.extendOfIsLattice ℚ).equivFun.symm
++  let e := (B.extendOfIsFullLattice ℚ).equivFun.symm
+   have E (t) : e t = ∑ i, t i • (B i).1 := by simp [e]
+   let gf : Matrix (Fin n) (Fin j) Zhat := .of fun i k => ⟨f (B k) i, mem_lattice_one.1 (B k).2 i⟩
+   have F (t) : gf.map Zhat.subtype *ᵥ ratToFinite t = f (e t) := by
+@@ -147,10 +149,36 @@
+ theorem carries_smul (c : Chain n) (g : GL (Fin n) 𝔸) : c.Carries (g • c) g (.refl ℝ) := fun a b =>
+   show _ = ENNReal.ofReal 1 • (c.fwd.green a b).map (g.1 *ᵥ ·) by rw [ENNReal.ofReal_one, one_smul]
+ 
++
++private theorem one_chain (c : Chain n) : (1 : GL (Fin n) 𝔸) • c = c := by
++  apply ext_of_green
++  · funext a b
++    have aux : (c.fwd.green a b).map ((1 : GL (Fin n) 𝔸).1 *ᵥ ·) = c.fwd.green a b := by simp
++    exact (c.carries_smul 1 a b).symm.trans aux
++  · rfl
++  · rfl
++
++private theorem action_fwd (g : GL (Fin n) 𝔸) (c : Chain n) : (g • c).fwd.scale = c.fwd.scale := rfl
++private theorem action_bwd (g : GL (Fin n) 𝔸) (c : Chain n) : (g • c).bwd.scale = c.bwd.scale := rfl
++
++private theorem action_push (g h : GL (Fin n) 𝔸) (μ : Measure (Fin n → 𝔸)) :
++    μ.map ((g*h).1 *ᵥ ·) = (μ.map (h.1 *ᵥ ·)).map (g.1 *ᵥ ·) := by
++  rw [Measure.map_map (continuous_mulVec _).measurable (continuous_mulVec _).measurable]
++  exact congrArg (fun f => μ.map f) (funext fun t => (mulVec_mulVec t g.1 h.1).symm)
++
++private theorem action_product (g h : GL (Fin n) 𝔸) (c : Chain n) (a b : ℝ) :
++    ((g*h) • c).fwd.green a b = (g • (h • c)).fwd.green a b := by
++  have r := congrArg (fun μ : Measure (Fin n → 𝔸) => μ.map (g.1 *ᵥ ·)) (c.carries_smul h a b)
++  exact (c.carries_smul (g*h) a b).symm.trans ((action_push g h _).trans
++    (r.trans ((h • c).carries_smul g a b)))
++
++private theorem mul_chain (g h : GL (Fin n) 𝔸) (c : Chain n) : (g*h) • c = g • (h • c) :=
++  ext_of_green (funext₂ (action_product g h c))
++    ((action_fwd (g*h) c).trans ((action_fwd g (h • c)).trans (action_fwd h c)).symm)
++    ((action_bwd (g*h) c).trans ((action_bwd g (h • c)).trans (action_bwd h c)).symm)
++
+ instance : MulAction (GL (Fin n) 𝔸) (Chain n) where
+-  one_smul c := ext_of_green (funext₂ fun a b => (c.carries_smul 1 a b).symm.trans (by simp)) rfl rfl
+-  mul_smul g h c := ext_of_green (funext₂ fun a b => (c.carries_smul _ a b).symm.trans <| .trans (by
+-    rw [← show _ = (h • c).fwd.green a b from c.carries_smul h a b, Measure.map_map (continuous_mulVec _).measurable (continuous_mulVec _).measurable]
+-    simp only [Function.comp_def, mulVec_mulVec, Units.val_mul]) ((h • c).carries_smul g a b)) rfl rfl
++  one_smul := one_chain
++  mul_smul := mul_chain
+ 
+ end Grand.Chain
+--- a/GaussianModel/AllRanks/Chain/Poisson.lean
++++ b/GaussianModel/AllRanks/Chain/Poisson.lean
+@@ -85,7 +85,8 @@
+           psi_eq (q := -(η ⬝ᵥ t)) (by simp [dotProduct])]; simp [dotProduct, v]
+       rw [Test.cell_eq_translate, Test.transform_translate, Test.transform_cell]
+       change (psi _ : ℂ) * ((|((N : ℚ) : ℝ)| ^ Fintype.card (Fin n))⁻¹ • Test.cell (𝓕 h) 0 (N : ℚ)⁻¹ _) = _
+-      rw [p, Fintype.card_fin, Test.cell_apply _ _ (inv_ne_zero o), Complex.real_smul]; congr 2
++      rw [p, Fintype.card_fin, Test.cell_apply _ _ (inv_ne_zero o), Complex.real_smul]
++      refine congrArg (fun y : ℂ => ec (v ⬝ᵥ fun i => t i) * y) (congrArg₂ (· * ·) ?_ ?_)
+       · rw [Complex.ofReal_inv, Complex.ofReal_pow, Rat.cast_natCast, Nat.abs_cast, Complex.ofReal_natCast]
+       · exact if_congr (by simp) rfl rfl
+     refine ((Function.Injective.hasSum_iff (g := fun (m : Fin n → ℤ) i => (N : ℚ)⁻¹ * m i) (fun _ _ => by simp [funext_iff, z]) fun t m => ?_).2
+@@ -118,7 +119,7 @@
+ theorem integral_mirror (d : IsDual b.toBallForms b'.toBallForms) (e : b'.gfᵀ * b.gf = 1) (φ : Test (Fin n) ℝ) :
+     √b.block.det * ∫ x, Test.mirror φ x ∂b.measure = ∫ x, φ x ∂b'.measure := by
+   have := congrArg Complex.re (integral_transform d e (Test.toComplex φ))
+-  rwa [Complex.re_ofReal_mul, ← RCLike.re_to_complex, ← RCLike.re_to_complex, ← integral_re (b.integrable _), ← integral_re (b'.integrable _)] at this
++  rwa [Complex.re_ofReal_mul, ← RCLike.re_to_complex, ← RCLike.re_to_complex, ← integral_re (b.integrable (Test.transform (Test.toComplex φ))), ← integral_re (b'.integrable (Test.toComplex φ))] at this
+ 
+ def squeeze (n : ℕ) (a : ℝ) : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℝ := diagonal fun i => exp (Sum.elim (fun _ => -a) (fun _ => a) i)
+ 
+--- a/GaussianModel/AllRanks/Chain/SharpLeg.lean
++++ b/GaussianModel/AllRanks/Chain/SharpLeg.lean
+@@ -52,7 +52,10 @@
+   have lt := (h.scale_of_ne (B.mono le) pp e).1
+   have : c.fwd.green (c.fwd.scale p a) (c.fwd.scale p b) (box 0 p) ≤ c.fwd.green a b (box 0 p) := by
+     rw [← c.fwd.map_smul z, Measure.map_apply (continuous_const_smul _).measurable (isCompact_box ..).measurableSet]
+-    refine measure_mono_ae ((h.ae_mem B a).mono fun x m (i : (p : ℚ) • x ∈ box 0 p) => ?_)
++    apply measure_mono_ae
++    filter_upwards [h.ae_mem B a] with x m
++    intro i
++    rw [Set.mem_preimage] at i
+     have i : x ∈ box 0 1 := by simpa only [mem_box_zero, _root_.map_smul, smul_eq_zero_iff_right z, smul_mem_lattice_iff z, inv_mul_cancel₀ z] using i
+     exact ⟨i.1, mul_one (p : ℚ) ▸ mem_lattice_of_map pp.ne_zero (h.box_ne_zero S g one_ne_zero)
+       (by rw [c.fwd.map_smul z, fb, (h.scale_of_ne S ll f').2 p pp no]) (m b s le_rfl) i⟩
+@@ -134,7 +137,7 @@
+ 
+ omit [NeZero M] in
+ theorem measure_zeroAtom (A : c.Atomic s) {ν : Measure (Fin n → 𝔸)} (a : ∀ᵐ x ∂ν, x ∈ c.fwd.stab s) : ν.real (zeroAtom n M) = ν.real (box 0 M) :=
+-  measureReal_congr (a.mono fun _ m => propext (h.mem_zeroAtom M A m))
++  measureReal_congr (a.mono fun _ m => h.mem_zeroAtom M A m)
+ 
+ theorem exists_time_eq : ∃ e, ∀ a ≤ e, ∀ s ≥ a, c.Atomic s → c.time M s = c.upto a (origin n) + (c.fwd.green a s).real (box 0 M) := by
+   obtain ⟨e, k⟩ := (c.eventually_mem_box hasCompactSupport_origin (NeZero.ne (M : ℚ))).exists
+--- a/GaussianModel/AllRanks/Chain/SmoothedBallMeasure.lean
++++ b/GaussianModel/AllRanks/Chain/SmoothedBallMeasure.lean
+@@ -59,7 +59,7 @@
+   obtain ⟨k, D, s, d, h⟩ := b.exists_summable_bound β (β := π - 1) (by linarith [pi_gt_three])
+   refine ⟨β, B.3 (mem_of_mem_nhds o), _, fun a l => ((hasSum_term b β a).sub (hasSum_ite_eq 0 1)).norm_le_of_bounded
+     (((s.hasSum.mul_right (∫ v, (1 + ‖v‖) ^ (k + 2) ∂gauss b.q')).add (hasSum_ite_eq 0 (r⁻¹ ^ 2 * ∫ v, (1 + ‖v‖) ^ 2 ∂gauss b.q'))).mul_left _) fun t => ?_⟩
+-  have e2 : exp (2 * a) = exp a ^ 2 := exp_nat_mul a 2
++  have e2 : exp (2 * a) = exp a ^ 2 := by simpa using Real.exp_nat_mul 2 a
+   have nm (v : Euc (Fin n)) : ‖exp a • v‖ = exp a * ‖v‖ := by rw [norm_smul, norm_of_nonneg (exp_pos _).le]
+   have dt := d t
+   split_ifs with z
+@@ -93,7 +93,7 @@
+   rw [term, norm_mul, norm_of_nonneg (exp_pos _).le]
+   generalize (b.quad fun i => t i) = Q at q0 H four
+   obtain ⟨x, x0, rfl⟩ : ∃ x ≥ 0, Q = exp (2 * a) * x := ⟨Q / exp (2 * a), by positivity, by field_simp⟩
+-  rw [neg_mul 2, exp_neg, inv_mul_cancel_left₀ (exp_pos _).ne']
++  rw [neg_mul 2, Real.exp_neg, inv_mul_cancel_left₀ (exp_pos _).ne']
+   have one : 1 ≤ exp (2 * a) * (exp x * (1 + ‖v‖) ^ 2) := calc
+     _ ≤ exp (2 * a) * (x + ‖v‖ ^ 2) := by rw [e2] at four q0 ⊢; nlinarith only [four, q0, sq_nonneg (1 - exp a * ‖v‖)]
+     _ ≤ _ := by gcongr; grw [← add_one_le_exp]; nlinarith only [x0, norm_nonneg v, mul_nonneg x0 (norm_nonneg v), mul_nonneg x0 (sq_nonneg ‖v‖)]
+--- a/GaussianModel/AllRanks/Chain/SmoothedChainTime.lean
++++ b/GaussianModel/AllRanks/Chain/SmoothedChainTime.lean
+@@ -81,7 +81,7 @@
+   obtain ⟨w, o, i⟩ | line := line
+   · obtain ⟨k, o⟩ : ∃ k, w k ≠ 0 := not_forall.1 fun e => o (PiLp.ext e)
+     have m (a : ℤ) : MeasurableSet {u : Euc (Fin n) | ⌊u k⌋ = a} := (Measurable.floor (by fun_prop)) (measurableSet_singleton a)
+-    have := measure_iUnion (μ := ν) (fun a a' e => disjoint_left.2 fun x p q => e (p.1.symm.trans q.1)) fun a => SmoothedBallAction.measurableSet_slice (m a) 0
++    have := measure_iUnion (μ := ν) (f := fun a : ℤ => {x : Fin n → 𝔸 | real x ∈ {u : Euc (Fin n) | ⌊u k⌋ = a} ∧ finite x = 0}) (fun a a' e => disjoint_left.2 fun x p q => e (p.1.symm.trans q.1)) fun a => SmoothedBallAction.measurableSet_slice (m a) 0
+     simp only [fun a : ℤ => move (m a) (i (a / w k))] at this
+     rw [show (⋃ a : ℤ, _) = {x : Fin n → 𝔸 | real x ∈ univ ∧ finite x = 0} by ext; simp, one] at this
+     simp [o, ENNReal.top_mul'] at this
+@@ -149,7 +149,8 @@
+ theorem anomaly_eq {k : ℚ} (o : k ≠ 0) : c.anomaly k = -(z * Real.log k) := by
+   set l := z * Real.log k
+   have A (t t') : c.upto (ρ t') (shrink k (origin n)) - c.upto (ρ t) (shrink k (origin n)) = c.upto (ρ (t' + l)) (origin n) - c.upto (ρ (t + l)) (origin n) := by
+-    rw [h.upto_sub, h.upto_sub, ← intervalIntegral.integral_comp_add_right]; congr with r
++    rw [h.upto_sub, h.upto_sub, ← intervalIntegral.integral_comp_add_right]
++    refine intervalIntegral.integral_congr (fun r _ => ?_)
+     rw [add_div, mul_div_cancel_left₀ _ h.pos.ne', add_comm, ← SmoothedBallAction.flow_flow, ← BlurredBall.map_smul_measure _ o,
+       integral_map (continuous_const_smul k).aemeasurable (origin n).continuous.aestronglyMeasurable]
+     simp only [shrink_apply o]
+--- a/GaussianModel/AllRanks/Chain/TimeIntegrals.lean
++++ b/GaussianModel/AllRanks/Chain/TimeIntegrals.lean
+@@ -236,9 +236,9 @@
+     filter_upwards [c.eventually_mem_times M, (c.tendsto_radius M).eventually
+       ((c.eventually_mem_box (isCompact_box 0 M) (NeZero.ne (M' : ℚ))).and (c.eventually_mem_box (isCompact_box 0 M') (NeZero.ne (M : ℚ))))] with t T k
+     rw [eq_comm, sub_eq_zero, ← c.measure_zeroAtom M T, speed, c.measure_box M s T, c.measure_box M s T]
+-    exact measureReal_congr ((c.ae_mem_group M s t).mono fun x m => have m := c.group_of_mem T ▸ m; propext ⟨k.2 x m, k.1 x m⟩)
++    exact measureReal_congr ((c.ae_mem_group M s t).mono fun x m => have m := c.group_of_mem T ▸ m; ⟨k.2 x m, k.1 x m⟩)
+   have i : IntegrableOn (fun t => c.speed M M' t - 1) (Iic τ) :=
+-    ((integrableOn_zero.congr_fun one measurableSet_Iic).union ((loc e).sub continuous_const.integrableOn_Ioc)).mono_set Iic_subset_Iic_union_Ioc
++    ((integrableOn_zero.congr_fun (show EqOn (fun _ => (0 : ℝ)) (fun t => c.speed M M' t - 1) (Iic e) from fun _ h => one _ h) measurableSet_Iic).union ((loc e).sub continuous_const.integrableOn_Ioc)).mono_set Iic_subset_Iic_union_Ioc
+   have A := (((c.timed M').tendsto.sub (c.timed M).tendsto).comp (c.tendsto_radius M)).const_sub (c.modulusChangeTime M M' τ)
+   rw [sub_zero, sub_zero] at A
+   refine ⟨i, tendsto_nhds_unique_of_eventuallyEq A ((intervalIntegral_tendsto_integral_Iic τ i tendsto_id).const_add _) ((eventually_le_atBot τ).mono fun a l => ?_)⟩
+--- a/GaussianModel/AllRanks/HodgeSign/Primitive.lean
++++ b/GaussianModel/AllRanks/HodgeSign/Primitive.lean
+@@ -28,12 +28,19 @@
+ 
+ theorem rest_second (h : Lives nat (fun i => mirror ⁻¹' F.tube 1 nat i) fun _ => ζ) (pζ : Poly (F.standard 1 nat) (frank n) fun _ => ζ) : F.Rest 3 ζ := by
+   refine Eventually.mono pζ fun H₀ pζ T r v ⟨mr, r', hr, e⟩ up hv t => ?_
+-  have t' : Thin nat _ _ r' := (((t.mono fun _ => Set.subset_union_right).add (hv.2.1.on.trans (Thin.refl.add (F.thin_z' 1 nat)))).sub e.of_zero.on).congr
++  have t' : Thin nat (fun i => mirror ⁻¹' F.tube 1 nat i) (fun _ => z) r' := (((t.mono (S := fun i => mirror ⁻¹' F.tube 1 nat i) fun _ => Set.subset_union_right).add (hv.2.1.on.trans (Thin.refl.add (F.thin_z' 1 nat)))).sub e.of_zero.on).congr
+   obtain ⟨J, bJ, J1, tJ⟩ := t'.excess' fun _ => z_nonneg
+   have h0 (i) (p : P) := mul_nonneg (zero_le_one.trans (J1 i)) (z_nonneg p)
+   have rD := (stable_reg thin_le_std).clip hr (reg_z.smul bJ) h0 (tubular_const_z.smul bJ) ((up.add e.abs.of_zero.on).le fun i p _ => by clear * -; grind)
+-  refine ((StandardDivisorBound.vertical reg_z z_nonneg rD bJ J1 (fun i p => abs_clip_le (h0 i p)) pζ).add (.of_negligible
+-    (h (mr.sub rD.mild) (e.on.add (tJ.le fun i p _ => (abs_sub_clamp (h0 i p)).le)).congr))).congr fun i => ?_
++  let D := fun (i : ℕ) (p : P) => clip (J i * z p) (r' i p)
++  have residual : Thin nat (fun i => mirror ⁻¹' F.tube 1 nat i) 0 (fun i p => r i p - D i p) := by
++    have small : Thin nat (fun i => mirror ⁻¹' F.tube 1 nat i) 0 (fun i p => r' i p - D i p) :=
++      tJ.le fun i p _ => (abs_sub_clamp (x := r' i p) (h0 i p)).le
++    exact (e.on.add small).congr
++  have first := StandardDivisorBound.vertical (D := D) (𝓢 := F.std 1 T nat) reg_z z_nonneg rD bJ J1
++    (fun i p => abs_clip_le (x := r' i p) (h0 i p)) pζ
++  have second := h (u := fun i p => r i p - D i p) (mr.sub rD.mild) residual
++  refine (first.add (.of_negligible second)).congr fun i => ?_
+   rw [cl_sub (mr.tame i) (rD.mild.tame i)]; ring
+ 
+ theorem step (exact : ∀ᶠ T₀ in atTop, ∀ T, ∃ y, Reg (F.std 1 T₀ nat) y ∧ F.Exact nat T y) (loc : F.Local nat (frank n - 1) X) (sa : F.Serves w X F.x)
+--- a/GaussianModel/AllRanks/HodgeSign/StandardDivisors.lean
++++ b/GaussianModel/AllRanks/HodgeSign/StandardDivisors.lean
+@@ -34,8 +34,8 @@
+ theorem Thin.min_min (hu : Thin R U w u) (hv : Thin R U w' v) : Thin R U (fun i p => min |w i p| |w' i p|) fun i p => min |u i p| |v i p| := by
+   refine (Thin.union (S := fun i => {p ∈ U i | |w i p| ≤ |w' i p|}) (S' := fun i => {p ∈ U i | |w' i p| ≤ |w i p|}) ?_ ?_).mono
+     fun i p hp => (le_total _ _).imp (⟨hp, ·⟩) (⟨hp, ·⟩)
+-  · exact ((hu.abs.mono fun _ _ h => h.1).trans (.of_le fun i p h => le_min le_rfl h.2)).le fun i p _ => by rw [abs_of_nonneg (by positivity)]; simp
+-  · exact ((hv.abs.mono fun _ _ h => h.1).trans (.of_le fun i p h => le_min h.2 le_rfl)).le fun i p _ => by rw [abs_of_nonneg (by positivity)]; simp
++  · exact ((hu.abs.mono (S := fun i => {p ∈ U i | |w i p| ≤ |w' i p|}) fun _ _ h => h.1).trans (.of_le fun i p h => le_min le_rfl h.2)).le fun i p _ => by rw [abs_of_nonneg (by positivity)]; simp
++  · exact ((hv.abs.mono (S := fun i => {p ∈ U i | |w' i p| ≤ |w i p|}) fun _ _ h => h.1).trans (.of_le fun i p h => le_min h.2 le_rfl)).le fun i p _ => by rw [abs_of_nonneg (by positivity)]; simp
+ 
+ def Space.lim (𝓢 : ℕ → Space P R) : Space P R where
+   Mem u := ∀ᶠ T in atTop, (𝓢 T).Mem u
+--- a/GaussianModel/AllRanks/RestrictionOfScalars/SelfDualBasis.lean
++++ b/GaussianModel/AllRanks/RestrictionOfScalars/SelfDualBasis.lean
+@@ -47,7 +47,7 @@
+   have pos := P.dim_pos
+   let l := P.basis.coord ⟨P.dim - 1, by omega⟩
+   have L (m) (h : m < P.dim) : l (P.gen ^ m) = if m = P.dim - 1 then 1 else 0 := by
+-    rw [← P.basis_eq_pow ⟨m, h⟩, Basis.coord_apply, Basis.repr_self, Finsupp.single_apply]; simp
++    rw [← P.basis_eq_pow ⟨m, h⟩, Basis.coord_apply, Basis.repr_self, Finsupp.single_apply]; simp [eq_comm]
+   obtain ⟨w, p, q, -⟩ := exists_signs ((LinearMap.mul ℚ F).compr₂ l) (by simp [mul_comm]) (finrank ℚ F) (P.gen ^ ·)
+     (fun i j h => by simp [← pow_add, L (i + j) (by omega)]; omega) fun i j h => by simp [← pow_add, L (i + j) (by omega)]; omega
+   simp only [LinearMap.compr₂_apply, LinearMap.mul_apply'] at p q
+--- a/GaussianModel/AllRanks/TestFunctions/Basic.lean
++++ b/GaussianModel/AllRanks/TestFunctions/Basic.lean
+@@ -118,7 +118,7 @@
+ 
+ def level (φ : Test ι E) : ℕ := sInf {N | HasLevel φ N}
+ 
+-theorem hasLevel (φ : Test ι E) : HasLevel φ φ.level := Nat.sInf_mem φ.isTest.level
++theorem hasLevel (φ : Test ι E) : HasLevel φ φ.level := Nat.sInf_mem (show Set.Nonempty {N | HasLevel φ N} from φ.isTest.level)
+ theorem level_pos (φ : Test ι E) : 0 < φ.level := φ.hasLevel.ne_zero.bot_lt
+ @[simp] theorem level_ne_zero (φ : Test ι E) : φ.level ≠ 0 := φ.hasLevel.ne_zero
+ theorem one_le_level (φ : Test ι E) : (1 : ℝ) ≤ φ.level := mod_cast φ.level_pos
+--- a/GaussianModel/AllRanks/TestFunctions/Ideles.lean
++++ b/GaussianModel/AllRanks/TestFunctions/Ideles.lean
+@@ -88,8 +88,8 @@
+ theorem exists_mul_mem_integralGL (k : GL ι 𝔸f) : ∃ γ, k * finiteGL (ratGL γ) ∈ integralGL ι := by
+   let M : Submodule ℤ (ι → ℚ) := ((lattice ι 1).comap (k.1.mulVecLin.toAddMonoidHom.comp ratToFinite.toAddMonoidHom)).toIntSubmodule
+   have mem {t} : t ∈ M ↔ k.1 *ᵥ ratToFinite t ∈ lattice ι 1 := Iff.rfl
+-  have : M.IsLattice ℚ := by
+-    refine ⟨?_, Submodule.eq_top_iff'.2 fun t => ?_⟩
++  have : M.IsFullLattice ℚ := by
++    refine {toIsLattice := Submodule.IsLattice.of_fg ℚ ?_, span_eq_top := Submodule.eq_top_iff'.2 fun t => ?_}
+     · obtain ⟨N, h⟩ := (eventually_all.2 fun i => eventually_all.2 fun j => eventually_mem_multiples (k⁻¹.1 i j)).exists
+       refine (Submodule.fg_range ((LinearMap.toSpanSingleton ℤ ℚ (N : ℚ)⁻¹).compLeft ι)).of_le fun t m => ?_
+       have := mulVec_mem_lattice h (mem.1 m)
+@@ -99,10 +99,12 @@
+     · obtain ⟨N, n, h⟩ := (divisible_ne_zero.and (eventually_mem_lattice (k.1 *ᵥ ratToFinite t))).exists
+       refine (Submodule.smul_mem_iff _ (Nat.cast_ne_zero (R := ℚ).2 n)).1 (Submodule.subset_span (mem.2 ?_))
+       rwa [_root_.map_smul, mulVec_smul, smul_mem_lattice_iff (by simpa), mul_one]
++  have := Submodule.IsLattice.free ℚ M
++  have := Submodule.IsLattice.finite ℚ M
+   let b₀ := Module.Free.chooseBasis ℤ M
+-  let b := b₀.reindex ((b₀.extendOfIsLattice ℚ).indexEquiv (Pi.basisFun ℚ ι))
++  let b := b₀.reindex ((b₀.extendOfIsFullLattice ℚ).indexEquiv (Pi.basisFun ℚ ι))
+   obtain ⟨γ, e⟩ : ∃ γ : GL ι ℚ, ∀ t, γ.1 *ᵥ t = ∑ i, t i • (b i).1 :=
+-    ⟨⟨(Pi.basisFun ℚ ι).toMatrix (b.extendOfIsLattice ℚ), (b.extendOfIsLattice ℚ).toMatrix (Pi.basisFun ℚ ι),
++    ⟨⟨(Pi.basisFun ℚ ι).toMatrix (b.extendOfIsFullLattice ℚ), (b.extendOfIsFullLattice ℚ).toMatrix (Pi.basisFun ℚ ι),
+       Module.Basis.toMatrix_mul_toMatrix_flip .., Module.Basis.toMatrix_mul_toMatrix_flip ..⟩,
+       fun t => by ext; simp [mulVec, dotProduct, Module.Basis.toMatrix_apply, mul_comm]⟩
+   have key (t) : (k * finiteGL (ratGL γ)).1 *ᵥ ratToFinite t ∈ lattice ι 1 ↔ ratToFinite t ∈ lattice ι 1 := by
+--- a/GaussianModel/AllRanks/TestFunctions/Operations.lean
++++ b/GaussianModel/AllRanks/TestFunctions/Operations.lean
+@@ -272,7 +272,7 @@
+     rw [← Finset.prod_pow, ← Finset.prod_mul_distrib]
+     exact Finset.prod_congr rfl fun c _ => by field_simp
+ 
+-def columns : MultilinearMap 𝕜 (fun _ : κ => Test ι 𝕜) (Test (ι × κ) 𝕜) where
++def columns : MultilinearMap (RingHom.id 𝕜) (fun _ : κ => Test ι 𝕜) (Test (ι × κ) 𝕜) where
+   toFun φ := ⟨fun x => ∏ c, φ c fun i => x (i, c),
+     have ⟨_, n, h⟩ := (divisible_ne_zero.and (eventually_all.2 fun c => (φ c).hasLevel.eventually)).exists
+     (hasLevel_columns n h).isTest fun k => ⟨_, decays_columns φ k⟩⟩
+--- a/GaussianModel/AllRanks/TestFunctions/PartitionOfUnity.lean
++++ b/GaussianModel/AllRanks/TestFunctions/PartitionOfUnity.lean
+@@ -102,14 +102,16 @@
+ 
+ theorem ripple_eq [DecidableEq ι] (m : ι → ℚ) (x) : (ripple m x : ℂ) = ∑ s, amp s * psi (-(rat (signed s m) ⬝ᵥ x)) := by
+   simp only [dotProduct, ← Finset.sum_neg_distrib, psi_sum, amp, ← Finset.prod_mul_distrib, ripple, Complex.ofReal_prod]
+-  refine .trans (Finset.prod_congr rfl fun i _ => ?_) (Fintype.prod_sum fun i (b : Bool) =>
++  have sum_formula := (Fintype.prod_sum fun (i : ι) (b : Bool) =>
+     (⟨2⁻¹, if b then 2⁻¹ else -2⁻¹⟩ * psi (-(algebraMap ℚ 𝔸 (if b then m i else -m i) * x i)) : ℂ))
++  refine Eq.trans (Finset.prod_congr rfl fun i _ => ?_) sum_formula
+   apply Complex.ext <;> simp [← conj_psi, -Prod.algebraMap_apply] <;> ring
+ 
+ theorem psi_eq_ripple [DecidableEq ι] (m : ι → ℚ) (x) : (psi (rat m ⬝ᵥ x) : ℂ) = ∑ s, amp s * ripple (signed s m) x := by
+   simp only [dotProduct, psi_sum, amp, ← Finset.prod_mul_distrib, ripple, Complex.ofReal_prod]
+-  refine .trans (Finset.prod_congr rfl fun i _ => ?_) (Fintype.prod_sum fun i (b : Bool) => (⟨2⁻¹, if b then 2⁻¹ else -2⁻¹⟩ *
++  have sum_formula := (Fintype.prod_sum fun (i : ι) (b : Bool) => (⟨2⁻¹, if b then 2⁻¹ else -2⁻¹⟩ *
+     ((fun z : ℂ => z.re + z.im) (psi (algebraMap ℚ 𝔸 (if b then m i else -m i) * x i)) : ℝ) : ℂ))
++  refine Eq.trans (Finset.prod_congr rfl fun i _ => ?_) sum_formula
+   apply Complex.ext <;> simp [← conj_psi, -Prod.algebraMap_apply] <;> ring
+ 
+ theorem integral_ripple [DecidableEq ι] (f : Test ι ℂ) (m) : ∫ y, ripple m y * f y = ∑ s, amp s * transform f (rat (signed s m)) := by
+--- a/GaussianModel/Foundations/Flow/Constructions.lean
++++ b/GaussianModel/Foundations/Flow/Constructions.lean
+@@ -97,11 +97,13 @@
+ 
+ theorem isNorm_supNorm (ν : GroupSeminorm Z) (h) (comm : ∀ a b, ν (a * b) = ν (b * a)) (c : Continuous ν) : P.IsNorm (P.supNorm ν h) where
+   comm a b := by
+-    change max _ _ = max _ _
++    change max |P.pos (a * b)| (ν (P.phase (a * b))) = max |P.pos (b * a)| (ν (P.phase (b * a)))
+     rw [P.pos_mul, P.pos_mul, add_comm, P.phase.map_mul, P.phase.map_mul, comm]
+   continuous := P.continuous_pos.abs.max (c.comp ((P.continuous_real.comp P.continuous_pos.neg).mul continuous_id))
+   abs_pos_le _ := le_max_left ..
+-  real_le t := max_le (by rw [P.pos_real]) (by simp [phase_apply, P.pos_real, P.real_neg])
++  real_le t := by
++    change max |P.pos (P.real t)| (ν (P.phase (P.real t))) ≤ |t|
++    exact max_le (by rw [P.pos_real]) (by simp [phase_apply, P.pos_real, P.real_neg])
+ 
+ end Pre
+ 
+@@ -129,7 +131,7 @@
+   pos z := z.1.toAdd
+   pos_mul _ _ := rfl
+   continuous_pos := continuous_toAdd.comp continuous_fst
+-  isCompact_ker := by convert (isCompact_singleton (x := (1 : Multiplicative ℝ))).prod (isCompact_univ (X := G)); ext; simp
++  isCompact_ker := by convert (isCompact_singleton (x := (1 : Multiplicative ℝ))).prod (isCompact_univ (X := G)) using 1; ext; simp
+   real t := (.ofAdd t, 1)
+   real_add := by simp
+   pos_real _ := rfl
+@@ -169,7 +171,7 @@
+   pos_mul := by simp
+   continuous_pos := (QuotientGroup.isQuotientMap_mk S).continuous_iff.2 Z.continuous_pos
+   isCompact_ker := by
+-    convert Z.isCompact_ker.image (QuotientGroup.continuous_mk (N := S))
++    convert Z.isCompact_ker.image (QuotientGroup.continuous_mk (N := S)) using 1
+     exact (image_preimage_eq _ QuotientGroup.mk_surjective).symm
+   real t := Z.real t
+   real_add := by simp [Z.real_add]
+--- a/GaussianModel/Foundations/Hecke/LFunctions/Poisson.lean
++++ b/GaussianModel/Foundations/Hecke/LFunctions/Poisson.lean
+@@ -101,10 +101,10 @@
+     have dot (x) : (N *ᵥ y) ⬝ᵥ (M *ᵥ x) = y ⬝ᵥ x := by
+       rw [← vecMul_transpose N, ← dotProduct_mulVec, mulVec_mulVec, e, one_mulVec]
+     have c := h.1
+-    have := integral_map (μ := volume) (toLin' M).continuous_of_finiteDimensional.aemeasurable
++    have := integral_map (μ := volume) (M.mulVecLin).continuous_of_finiteDimensional.aemeasurable
+       (f := fun x => ec (-((N *ᵥ y) ⬝ᵥ x)) * f x) (Continuous.aestronglyMeasurable (by fun_prop))
+     rw [map_matrix_volume_pi_eq_smul_volume_pi uM.ne_zero, integral_smul_measure] at this
+-    simp only [toLin'_apply, dot] at this
++    simp only [mulVecLin_apply, dot] at this
+     simp only [hat, mul_left_comm (ec _), integral_const_mul, ← this]
+     simp [uM.ne_zero]
+   refine ⟨_, (g.translate x).summable.hasSum, ?_⟩
+--- a/GaussianModel/Foundations/Ideles/Main.lean
++++ b/GaussianModel/Foundations/Ideles/Main.lean
+@@ -51,7 +51,7 @@
+   exact ⟨by simpa [ev_primeIdele_ne ne, key] using one v, by simpa [ev_primeIdele_ne ne.symm, key] using one v'⟩
+ 
+ variable (K) in
+-def onto : Onto K (flow K) := ⟨toFlow K, (toFlow K).surjective, fun _ => rfl, fun _ => rfl⟩
++def onto : Onto K (flow K) := ⟨(toFlow K).toContinuousMonoidHom, (toFlow K).surjective, fun _ => rfl, fun _ => rfl⟩
+ 
+ @[simp] theorem onto_map (c : Class K) : (onto K).map c = toFlow K c := rfl
+ 
+--- a/GaussianModel/Foundations/Ideles/TestFunctions.lean
++++ b/GaussianModel/Foundations/Ideles/TestFunctions.lean
+@@ -49,7 +49,7 @@
+ namespace IsTest
+ 
+ theorem measurableSet (h : IsTest N y) (P : α → Prop) : MeasurableSet {z ∈ cube K 1 | P (y z)} := by
+-  convert (h.finite.sep P).measurableSet_biUnion fun t _ => h.measurableSet_eq t
++  convert ((h.finite.sep P).measurableSet_biUnion fun t _ => h.measurableSet_eq t) using 1
+   refine Subset.antisymm (fun z m => mem_iUnion₂.2 ⟨y z, ⟨⟨z, m.1, rfl⟩, m.2⟩, m.1, rfl⟩) (iUnion₂_subset fun t p z m => ⟨m.1, m.2 ▸ p.2⟩)
+ 
+ theorem of_dependsOn (h : IsTest N y) (n : M ≠ 0) (d : N ∣ M) (k : ∀ z ∈ cube K 1, ∀ z' ∈ cube K 1, y z' = y z → y' z' = y' z) :
+@@ -75,7 +75,7 @@
+     isBigO_volume_of_eventually_le (.fun_sum (s := .univ) fun i _ => (h i).isBigO) (.of_forall fun δ => le_trans (measureReal_mono ?_
+       (measure_ne_top_of_subset (iUnion_subset fun _ => sep_subset _ _) isCompact_cube.measure_ne_top))
+       (measureReal_iUnion_fintype_le fun i => jumps N (y i) δ))⟩
+-  · convert (measurableSet_cube (r := 1)).inter (.iInter fun i => (h i).measurableSet_eq (t i))
++  · convert (measurableSet_cube (r := 1)).inter (.iInter fun i => (h i).measurableSet_eq (t i)) using 1
+     ext z; simp +contextual [funext_iff]
+   · rintro z ⟨a, z', b, m, n⟩
+     obtain ⟨i, n⟩ := ne_iff.1 n
+@@ -90,7 +90,7 @@
+   have c : IsLocallyConstant fun z : cube K 1 => y z := (IsLocallyConstant.iff_exists_open _).2 fun z =>
+     ⟨(fun z' : cube K 1 => z'.1 - z) ⁻¹' multiples K N, (isOpen_multiples n).preimage (by fun_prop), by simp, fun z' => h z z.2 z' z'.2⟩
+   refine ⟨n, fun z a z' b m => h z a z' b m.2, image_eq_range .. ▸ c.range_finite, fun t => ?_, isBigO_volume_of_eventually_le (isBigO_zero ..) (.of_forall fun δ => ?_)⟩
+-  · convert measurableSet_cube.subtype_image (c.isOpen_fiber t).measurableSet
++  · convert measurableSet_cube.subtype_image (c.isOpen_fiber t).measurableSet using 1
+     ext z; simp [and_comm]
+   · simp [eq_empty_of_forall_notMem (s := jumps N y δ) fun z ⟨a, z', b, m, n⟩ => n (h z a z' b m.2)]
+ 
+@@ -169,8 +169,8 @@
+ theorem volume_edge (h : IsTest N y) : ∃ C > 0, ∀ δ > 0, volume.real (edge N y δ) ≤ C * δ := by
+   have s := shell (K := K) 0 one_pos (s := edge N fun _ => ()) fun δ z ⟨a, z', m, n⟩ => ⟨a.2, z', m.1, fun k =>
+     n ⟨⟨by simpa [a.1] using k, by simpa using add_mem (integral_of_multiple m.2) a.2⟩, rfl⟩⟩
+-  obtain ⟨C, p, k⟩ := (isBigO_volume_of_eventually_le (s := edge N y) (h.isBigO.add s) (.of_forall fun δ => le_trans (measureReal_mono
+-    (fun z ⟨a, z', m, n⟩ => (em (z' ∈ cube K 1)).imp (fun b => ⟨a, z', b, m, by tauto⟩) fun b => ⟨a, z', m, by tauto⟩)
++  obtain ⟨C, p, k⟩ := (isBigO_volume_of_eventually_le (s := edge N y) (h.isBigO.add s) (.of_forall fun δ => le_trans (measureReal_mono (s₁ := edge N y δ) (s₂ := jumps N y δ ∪ edge N (fun _ => ()) δ)
++    (fun z ⟨a, z', m, n⟩ => (em (z' ∈ cube K 1)).imp (fun b => ⟨a, z', b, m, fun e => n ⟨b, e⟩⟩) fun b => ⟨a, z', m, fun e => b e.1⟩)
+     (measure_union_ne_top (volume_sep_ne_top _) (volume_sep_ne_top _))) (measureReal_union_le (jumps N y δ) (edge N (fun _ => ()) δ)))).exists_pos
+   obtain ⟨ε, q : 0 < ε, k⟩ := mem_nhdsGT_iff_exists_Ioc_subset.1 k.bound
+   refine ⟨max C (volume.real (cube K 1) / ε), by positivity, fun δ a => ?_⟩
+@@ -197,7 +197,7 @@
+ theorem closure_edge (n : N ≠ 0) (p : 0 < δ) : closure (edge N y δ) ⊆ edge N y (δ + δ) := fun z m => by
+   have near := (continuous_sub_right z).tendsto' z 0 (sub_self z) (small_mem_nhds n p)
+   obtain ⟨a, l : a - z ∈ small K N δ, -, b, k, ne⟩ := mem_closure_iff_nhds.1 m _ near
+-  refine ⟨closure_minimal (fun _ h => h.1) (isCompact_cube (r := 1)).isClosed m, ?_⟩
++  refine ⟨closure_minimal (s := edge N y δ) (fun _ h => h.1) (isCompact_cube (r := 1)).isClosed m, ?_⟩
+   by_cases e : y a = y z
+   exacts [⟨b, by simpa using add_mem_small k l, e ▸ ne⟩, ⟨a, small_mono dvd_rfl (by linarith) l, fun h => e h.2⟩]
+ 
+--- a/GaussianModel/Foundations/Ideles/Volume.lean
++++ b/GaussianModel/Foundations/Ideles/Volume.lean
+@@ -123,6 +123,7 @@
+     fun q => measure_ne_top_of_subset (union ▸ subset_iUnion S q) isCompact_cube.measure_ne_top
+   have each (q) : volume.real (S q) = volume.real (primeIdele v • cube K 1) := congrArg ENNReal.toReal (measure_preimage_add_right ..)
+   simp only [union, each, char_mul, Finset.sum_const, Finset.card_univ, nsmul_eq_mul, ← mul_assoc, ← Nat.card_eq_fintype_card] at sum
++  rw [← Ideal.absNorm_eq_natCard] at sum
+   exact eq_inv_of_mul_eq_one_right ((mul_eq_right₀ (volume_cube_pos K one_pos).ne').1 sum.symm)
+ 
+ theorem volume_smul (x : Idele K) (s : Set (Adele K)) : volume (x • s) = .ofReal (inorm x) * volume s := by
+--- a/GaussianModel/RankTwo/Automorphic/Adelic/Ring.lean
++++ b/GaussianModel/RankTwo/Automorphic/Adelic/Ring.lean
+@@ -70,7 +70,7 @@
+ 
+ theorem mem_iff_absAt (h : 𝔫 ≠ ⊥) {a : 𝓞 F} : a ∈ 𝔫 ↔ ∀ v : Place F, ‖algebraMap F (v.adicCompletion F) a‖ ≤ absAt v 𝔫 := by
+   conv_lhs => rw [← Ideal.iInf_maxPowDividing_eq h]
+-  simp only [Ideal.mem_iInf, absAt, norm_le_pow_iff, HeightOneSpectrum.maxPowDividing_eq_pow_multiplicity h]
++  simp only [Ideal.mem_iInf, absAt, norm_le_pow_iff, HeightOneSpectrum.maxPowDividing_eq_pow_multiplicity 𝔫]
+ 
+ theorem exists_norm_eq_absAt (v : Place F) (h : 𝔫 ≠ ⊥) : ∃ a ∈ 𝔫, ‖algebraMap F (v.adicCompletion F) a‖ = absAt v 𝔫 := by
+   obtain ⟨a, m, n⟩ := SetLike.not_le_iff_exists.1 (mt Ideal.dvd_iff_le.2
+--- a/GaussianModel/RankTwo/Automorphic/Measure/Poisson/FourierSeries.lean
++++ b/GaussianModel/RankTwo/Automorphic/Measure/Poisson/FourierSeries.lean
+@@ -65,6 +65,7 @@
+ 
+ theorem onTorus_psi (v : ι → F) : OnTorus fun x => psi (rat v ⬝ᵥ x) := ⟨by fun_prop, by simp [coe_psi_add]⟩
+ 
++open scoped Pointwise in
+ theorem dense_span {X Λ : Type} [TopologicalSpace X] [CompactSpace X] [AddCommGroup Λ] (e : AddChar Λ C(X, ℂ)) (neg : ∀ a, e (-a) = star (e a))
+     (sep : ∀ x y, (∀ a, e a x = e a y) → x = y) : (Submodule.span ℂ (.range e)).topologicalClosure = ⊤ := by
+   have h := ContinuousMap.starSubalgebra_topologicalClosure_eq_top_of_separatesPoints (StarAlgebra.adjoin ℂ (.range e)) fun x y n =>
+--- a/GaussianModel/RankTwo/Automorphic/Measure/Poisson/SummationFormula.lean
++++ b/GaussianModel/RankTwo/Automorphic/Measure/Poisson/SummationFormula.lean
+@@ -116,7 +116,10 @@
+ theorem fourier (b : Bruhat₁ Φ) : Bruhat₁ (transform₁ Φ) := by simpa only [transform_unit, Bruhat₁] using Bruhat.fourier b
+ 
+ theorem dilate (b : Bruhat₁ Φ) (t : Idele F) : Bruhat₁ fun x => Φ (t.1 * x) :=
+-  .of_eq (b.1.dilate t) ((b.fourier.1.dilate t⁻¹).const_mul (inorm t)⁻¹) fun ξ => (congrFun (transform_unit _) ξ).trans (transform₁_dilate Φ t _)
++  Bruhat.of_eq (Φ := fun y : Unit → Adele F => Φ (t.1 * y ()))
++    (Ψ := fun ξ => (inorm t : ℂ)⁻¹ * transform₁ Φ (t⁻¹.1 * ξ ()))
++    (b.1.dilate t) ((b.fourier.1.dilate t⁻¹).const_mul (inorm t)⁻¹) fun ξ =>
++      (congrFun (transform_unit (fun x => Φ (t.1 * x))) ξ).trans (transform₁_dilate Φ t (ξ ()))
+ 
+ theorem inversion (b : Bruhat₁ Φ) (x) : transform₁ (transform₁ Φ) x = Φ (-x) := by simpa [transform_unit] using Bruhat.inversion b fun _ => x
+ 

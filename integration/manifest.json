@@ -1,0 +1,334 @@
+{
+  "GaussianModel/AllRanks/Chain/Action.lean": {
+    "upstream": "a115a04bc112518b1b47f2923a8c252738e15475ae7955560f4635eb5af1dfe3",
+    "port": "a115a04bc112518b1b47f2923a8c252738e15475ae7955560f4635eb5af1dfe3"
+  },
+  "GaussianModel/AllRanks/Chain/AdelicBalls.lean": {
+    "upstream": "d0f229d5b996d52ecdc3f7c239d2fe096864e0f7c6ffa0286559fe16d6a6388d",
+    "port": "d0f229d5b996d52ecdc3f7c239d2fe096864e0f7c6ffa0286559fe16d6a6388d"
+  },
+  "GaussianModel/AllRanks/Chain/Blocks/Bochner.lean": {
+    "upstream": "b508a1ea7d2162bb4cfc71d173c9617649fc4ce30d855baf60df4d0ae07141a3",
+    "port": "b508a1ea7d2162bb4cfc71d173c9617649fc4ce30d855baf60df4d0ae07141a3"
+  },
+  "GaussianModel/AllRanks/Chain/Blocks/Bounded.lean": {
+    "upstream": "62b1ed7257eb8928086e005afda9be5abd2de76252bfc145bc0f56cbc6831710",
+    "port": "d1b1739ca38c237e0c9338f91c4f17c0209da11148d7f3dda42d31e9c2a4647f"
+  },
+  "GaussianModel/AllRanks/Chain/Blocks/Haar.lean": {
+    "upstream": "8e1304ac2dd06ca480c35dc34042ff4c4a470b851f8742f11ba4ea5d1e4516a5",
+    "port": "d066eec844ad427ee9387173e245ddd1e1f32a16bd042b955a9e72a910df9b08"
+  },
+  "GaussianModel/AllRanks/Chain/Blocks/RationalSubspaces.lean": {
+    "upstream": "a0b0267ac3af857d91a4a78e57cb5a43fb09ab38fad6c6d5421b5a7cc65db6e5",
+    "port": "28a44afd08bb0a4754a800bc04de129bcaf949b08113e19007954c2f97017819"
+  },
+  "GaussianModel/AllRanks/Chain/ClosedSubgroupLines.lean": {
+    "upstream": "472926db87de6a2c66fdea264ee03e5155a6b70fd27502132a6757415b8ad012",
+    "port": "472926db87de6a2c66fdea264ee03e5155a6b70fd27502132a6757415b8ad012"
+  },
+  "GaussianModel/AllRanks/Chain/Defs.lean": {
+    "upstream": "dde1d156889a8e9928b1302ad6927d75165a468f65c9cf7610d09d63c673a652",
+    "port": "dde1d156889a8e9928b1302ad6927d75165a468f65c9cf7610d09d63c673a652"
+  },
+  "GaussianModel/AllRanks/Chain/Discrete.lean": {
+    "upstream": "250e58df7c07402e6209500128b42dceefc3e290d2fd19b631d2786c26082633",
+    "port": "9ad9e68eaecc61afc41ec9f7ad52596fde1cc98e8bc05a8c7c44822895667380"
+  },
+  "GaussianModel/AllRanks/Chain/Fixed.lean": {
+    "upstream": "b7e7e0c0b1059fdcfb6cff2d2aeb6867c8373aafc76919b57030a7f0adf26faa",
+    "port": "b7e7e0c0b1059fdcfb6cff2d2aeb6867c8373aafc76919b57030a7f0adf26faa"
+  },
+  "GaussianModel/AllRanks/Chain/Forms.lean": {
+    "upstream": "414d04916247a0f2a6cc082f70c34f5d985f3c7d0094e5ec19bb3cb59ae051a6",
+    "port": "414d04916247a0f2a6cc082f70c34f5d985f3c7d0094e5ec19bb3cb59ae051a6"
+  },
+  "GaussianModel/AllRanks/Chain/Framed.lean": {
+    "upstream": "e1844963586ea7aec58abd07c67e4efaf6cd18467544e4a0093afc5ef9d04491",
+    "port": "e1844963586ea7aec58abd07c67e4efaf6cd18467544e4a0093afc5ef9d04491"
+  },
+  "GaussianModel/AllRanks/Chain/FullBallTransform.lean": {
+    "upstream": "5b3302bf0a5cf12fb52a65ce15c1562492175bbf36e580379ab6da53d54faefe",
+    "port": "5b3302bf0a5cf12fb52a65ce15c1562492175bbf36e580379ab6da53d54faefe"
+  },
+  "GaussianModel/AllRanks/Chain/FullBlock.lean": {
+    "upstream": "9be9b5d181496fa3a63332df07b23cb8813afb7e3ea8e3e9c79744ec58b0d358",
+    "port": "9be9b5d181496fa3a63332df07b23cb8813afb7e3ea8e3e9c79744ec58b0d358"
+  },
+  "GaussianModel/AllRanks/Chain/GaussianKernel.lean": {
+    "upstream": "286af35f0dd53f73948e5930edb266536fc8a49ffe2bb9824a44b2dfde41275f",
+    "port": "179fae1ba52d61c9994fe67751869f473f89afe9993065fbe7ca81ef81f03b3a"
+  },
+  "GaussianModel/AllRanks/Chain/Green.lean": {
+    "upstream": "6754c2ea0151505c7efc15b7999017cf053d0184040c1d632999e7c9e26ed59c",
+    "port": "2f722af6aeb40dc5e249b0a263e9c11a2ce521f8f8c52dca85bd2a38834dc249"
+  },
+  "GaussianModel/AllRanks/Chain/GroupAction.lean": {
+    "upstream": "2817b43dba6b39ab9f9ce88659be8c51525346d7050364645f562ecb2853c415",
+    "port": "718f246db608753bf19f201043d8717551b8a3d43136964efd195964bdc6833b"
+  },
+  "GaussianModel/AllRanks/Chain/Mass.lean": {
+    "upstream": "c365d31f33c13ec58ecdfe7c73b3e1087a085d4441ca5050f4b0468515fc0c3a",
+    "port": "c365d31f33c13ec58ecdfe7c73b3e1087a085d4441ca5050f4b0468515fc0c3a"
+  },
+  "GaussianModel/AllRanks/Chain/Measures.lean": {
+    "upstream": "4b17557bbcbaf4c7ac53c32c68dbd0e97f3547b60000555bd028764dffd66b72",
+    "port": "4b17557bbcbaf4c7ac53c32c68dbd0e97f3547b60000555bd028764dffd66b72"
+  },
+  "GaussianModel/AllRanks/Chain/Poisson.lean": {
+    "upstream": "57481d30b567cc019e34f11f26d7ea7a16f3a10898336154946926ad21b895a4",
+    "port": "290e9108a3b1cd8dabb49922f9ed24ec31c45b137f6d6a8654892eaf43a280a0"
+  },
+  "GaussianModel/AllRanks/Chain/Radii.lean": {
+    "upstream": "6d39f447770b684512baecaff019a5d0fd1a2542c531e7e6476cf91a2abe243a",
+    "port": "6d39f447770b684512baecaff019a5d0fd1a2542c531e7e6476cf91a2abe243a"
+  },
+  "GaussianModel/AllRanks/Chain/RightDerivatives.lean": {
+    "upstream": "611cce9653b67ea5e7d03524669652ca833ed7ea8c3cf874455276f731cfc1da",
+    "port": "611cce9653b67ea5e7d03524669652ca833ed7ea8c3cf874455276f731cfc1da"
+  },
+  "GaussianModel/AllRanks/Chain/SharpLeg.lean": {
+    "upstream": "6c3b3e2d5af1f5a432d9a1bac5db8179093b04ca47a91eb611b0baec7fd6650a",
+    "port": "5d481a633893bae2f2de3d790a145891c8309b6ee32425f4c06010261350eb88"
+  },
+  "GaussianModel/AllRanks/Chain/SmoothedBall.lean": {
+    "upstream": "85c602698a9bcb0dd5cdb3d837b6ac4d1ad8b364ce15fce9e45e128dd2cfa01a",
+    "port": "85c602698a9bcb0dd5cdb3d837b6ac4d1ad8b364ce15fce9e45e128dd2cfa01a"
+  },
+  "GaussianModel/AllRanks/Chain/SmoothedBallMeasure.lean": {
+    "upstream": "636370d38ee5bf7cd28c3d4b7a2334f25795cca98a69eb420a212d51d0007715",
+    "port": "3308544aa46723e3bd3bd9ba1054e748cd5af81da8d7f625eea16d47a9677543"
+  },
+  "GaussianModel/AllRanks/Chain/SmoothedChainTime.lean": {
+    "upstream": "ac5f24bd19ceecb3204088f46f3f5f2393975baf1934eae0a8ea84530a0b1c76",
+    "port": "8d7dff49c337b6f4c093ccdc393619a037887fb17ce9f9a412dda2d0662751b0"
+  },
+  "GaussianModel/AllRanks/Chain/Stabilizer.lean": {
+    "upstream": "26dfcb78cc0616dad2ee13cc610d991731000dcb303fe6e8c9024ac55f3e5e92",
+    "port": "26dfcb78cc0616dad2ee13cc610d991731000dcb303fe6e8c9024ac55f3e5e92"
+  },
+  "GaussianModel/AllRanks/Chain/Symmetry.lean": {
+    "upstream": "b15483b474c3f88b24458d4c75e6f99a956bf285c09d5b2f343d4fe5bd624b47",
+    "port": "b15483b474c3f88b24458d4c75e6f99a956bf285c09d5b2f343d4fe5bd624b47"
+  },
+  "GaussianModel/AllRanks/Chain/TimeIntegrals.lean": {
+    "upstream": "dd1dcba08912b32b7fa7cc23dff0e8022e79d817fe358c75beaecda1129563c3",
+    "port": "3d0fb33cc5c4b52d363fb2e40361170652ee391fa3d31960aa245f4d0a60bb8f"
+  },
+  "GaussianModel/AllRanks/Chain/Times.lean": {
+    "upstream": "62dea1aab85b4111bce42b2332e445802d319a60bce9d7f4d2fc6b11b2b9f0e4",
+    "port": "62dea1aab85b4111bce42b2332e445802d319a60bce9d7f4d2fc6b11b2b9f0e4"
+  },
+  "GaussianModel/AllRanks/Chain/Tube.lean": {
+    "upstream": "61890e810c5886ed03e7ef5b0538d78bca22bae39cb3ac4b65948d1afb06f718",
+    "port": "61890e810c5886ed03e7ef5b0538d78bca22bae39cb3ac4b65948d1afb06f718"
+  },
+  "GaussianModel/AllRanks/HodgeSign/Primitive.lean": {
+    "upstream": "b12a1c39ac384d6d75ebfdf7d9ccb8d62d14229dc982e7e1fe621bfcedc1687b",
+    "port": "39acbcc31e09127d4066a794e5642b70fb6577a7384ed54cd9b285b251812994"
+  },
+  "GaussianModel/AllRanks/HodgeSign/StandardDivisors.lean": {
+    "upstream": "8da866d9f4433a36117136377d49f0027ede806167ee9521dad0d1557ac7ef15",
+    "port": "c543afae397498ce93ff5a4fea1bc8d9e2fa67d8ae65951bd776a675422c94e5"
+  },
+  "GaussianModel/AllRanks/Limit/Chains.lean": {
+    "upstream": "6e01ca41235216ec102a9b069e5282a9877a4fbab7d2f26295c5a5a618ee01f2",
+    "port": "6e01ca41235216ec102a9b069e5282a9877a4fbab7d2f26295c5a5a618ee01f2"
+  },
+  "GaussianModel/AllRanks/Limit/StandingHypotheses.lean": {
+    "upstream": "1933d831bd6805fe6040f51774aa3a2d2b78e0da487665b33b0b972983781a40",
+    "port": "1933d831bd6805fe6040f51774aa3a2d2b78e0da487665b33b0b972983781a40"
+  },
+  "GaussianModel/AllRanks/RestrictionOfScalars/Defs.lean": {
+    "upstream": "b51c214f3ae920f895354a30db316ed778999536a87194718f20ea9c2dd6bcbb",
+    "port": "b51c214f3ae920f895354a30db316ed778999536a87194718f20ea9c2dd6bcbb"
+  },
+  "GaussianModel/AllRanks/RestrictionOfScalars/NumberFieldDatum.lean": {
+    "upstream": "3c2d0ca741b6a0744966fee32835d726b20dba7ef9bc748d4dac42cfcaf8ff2e",
+    "port": "3c2d0ca741b6a0744966fee32835d726b20dba7ef9bc748d4dac42cfcaf8ff2e"
+  },
+  "GaussianModel/AllRanks/RestrictionOfScalars/SelfDualBasis.lean": {
+    "upstream": "f103b7b8bb2cfdbf18acec88ec36753508dc22b58393b967fdf5720181fcd210",
+    "port": "a3110f4260e9bbd420aba2d977abf799d148e5d7f19a75d69b2bfbb9fe4654e7"
+  },
+  "GaussianModel/AllRanks/TestFunctions/AdeleComparison.lean": {
+    "upstream": "54c9bb726fa7a558178637b3f169f15be9f2439ba56865ed1cf4ab25b9077eeb",
+    "port": "54c9bb726fa7a558178637b3f169f15be9f2439ba56865ed1cf4ab25b9077eeb"
+  },
+  "GaussianModel/AllRanks/TestFunctions/Adeles.lean": {
+    "upstream": "aec830fc660198913b390229f79205c3e6cb70fc12096973090f15f1902a3df7",
+    "port": "aec830fc660198913b390229f79205c3e6cb70fc12096973090f15f1902a3df7"
+  },
+  "GaussianModel/AllRanks/TestFunctions/AdelicVectors.lean": {
+    "upstream": "5294f5c8d711f2a5a6228214085f07772b0240758cab0e0304c14cdbd7d4ec64",
+    "port": "5294f5c8d711f2a5a6228214085f07772b0240758cab0e0304c14cdbd7d4ec64"
+  },
+  "GaussianModel/AllRanks/TestFunctions/Basic.lean": {
+    "upstream": "1c8f5bf46f6c958e1aa17a33c1934ebb97cc25426d26b0bc33b1c7a064e6f4a3",
+    "port": "e8fe3b481051f30abbf85550c1709bc5f134b84ae97a501f06633d340c21581c"
+  },
+  "GaussianModel/AllRanks/TestFunctions/Defs.lean": {
+    "upstream": "4c601802eed77de61272d4c46ef1c5e5c4151b7e8ff5ada803ffe046889002ca",
+    "port": "4c601802eed77de61272d4c46ef1c5e5c4151b7e8ff5ada803ffe046889002ca"
+  },
+  "GaussianModel/AllRanks/TestFunctions/Fourier.lean": {
+    "upstream": "f5a4be475c214eaa59736fa836c600b0dc54523548556e89f00398675f2e862c",
+    "port": "f5a4be475c214eaa59736fa836c600b0dc54523548556e89f00398675f2e862c"
+  },
+  "GaussianModel/AllRanks/TestFunctions/Ideles.lean": {
+    "upstream": "fbd0a9cf951df18c4704be25be3736848f2b270e887902cacfd3a2721c845cc7",
+    "port": "ce525bb300f7f41b8b3bc0ef2fe6a408773af83ab19a8247c3e4944d18ec9ebe"
+  },
+  "GaussianModel/AllRanks/TestFunctions/LinearSubstitution.lean": {
+    "upstream": "a870762e1e6bd52acec978925b032349aa06932bb8f32c7a6f4122dcf86b99d9",
+    "port": "a870762e1e6bd52acec978925b032349aa06932bb8f32c7a6f4122dcf86b99d9"
+  },
+  "GaussianModel/AllRanks/TestFunctions/Operations.lean": {
+    "upstream": "9154489b8a6fd1b65b63ff738bc7e30c8645cd421ef07158e1292f93e1cf362f",
+    "port": "e5ce2d62d6cc23770233cc7cad9f194d03ef76c7a90558a275b833cecd49a1f7"
+  },
+  "GaussianModel/AllRanks/TestFunctions/PartialIntegrals.lean": {
+    "upstream": "c8c9d10bbc0f11e6db4af6b8c46ca4d057bdce8a0f50b3da56110b4e225693e6",
+    "port": "c8c9d10bbc0f11e6db4af6b8c46ca4d057bdce8a0f50b3da56110b4e225693e6"
+  },
+  "GaussianModel/AllRanks/TestFunctions/PartitionOfUnity.lean": {
+    "upstream": "4d572dd4267460d7ed92a1e1b923fc0283939c27e3c7727337dd4a58fc12b44c",
+    "port": "c03d76b194c1148020db0c3647a460f98e93a80abe86cd093396603c6be25b09"
+  },
+  "GaussianModel/AllRanks/TestFunctions/Poisson.lean": {
+    "upstream": "b8d2b6187a05ca030fcd4983b5bd558f62e600bd3e871e277c9aa2a00126d32d",
+    "port": "b8d2b6187a05ca030fcd4983b5bd558f62e600bd3e871e277c9aa2a00126d32d"
+  },
+  "GaussianModel/AllRanks/TestFunctions/SchwartzSeminorms.lean": {
+    "upstream": "6b218d5f0231682c09477380bc1b2dd0037efd70e7d84b689a98d823fc5ecb4c",
+    "port": "6b218d5f0231682c09477380bc1b2dd0037efd70e7d84b689a98d823fc5ecb4c"
+  },
+  "GaussianModel/AllRanks/TestFunctions/Series.lean": {
+    "upstream": "9d8eb504103f32fbe087fc998779c35e3b5c1df4459e1f2404d00450c3c8704e",
+    "port": "9d8eb504103f32fbe087fc998779c35e3b5c1df4459e1f2404d00450c3c8704e"
+  },
+  "GaussianModel/AllRanks/TestFunctions/WaveExpansion.lean": {
+    "upstream": "c2f53c14108c8987bd058aeb4b72cd5d55abc98d921e0bb394634bc855cf7cf0",
+    "port": "c2f53c14108c8987bd058aeb4b72cd5d55abc98d921e0bb394634bc855cf7cf0"
+  },
+  "GaussianModel/Foundations/Flow/Constructions.lean": {
+    "upstream": "d74bc759c5a1b8c10b2b9bc192d460ff98d911111d722051f4e1baac41988231",
+    "port": "92e48a82bf14addbab0de8cde5de67c2dca81e1f2787f3d8fd4b78ae43b8958b"
+  },
+  "GaussianModel/Foundations/Flow/Defs.lean": {
+    "upstream": "d3efad3b929ff7f51bb65dc8b3655ad14b2d5a63df7614bc99351f8431b19b64",
+    "port": "d3efad3b929ff7f51bb65dc8b3655ad14b2d5a63df7614bc99351f8431b19b64"
+  },
+  "GaussianModel/Foundations/Flow/HaarVolume.lean": {
+    "upstream": "c894925d6201887f00f05d25a3af59c33ebf165b94416bcb0b1019a53a29af00",
+    "port": "c894925d6201887f00f05d25a3af59c33ebf165b94416bcb0b1019a53a29af00"
+  },
+  "GaussianModel/Foundations/Flow/LieNoSmallSubgroups.lean": {
+    "upstream": "199c505c306c08673e366e8885e77bb57ff2dde8591afb6d3a1fc7d128b7f771",
+    "port": "199c505c306c08673e366e8885e77bb57ff2dde8591afb6d3a1fc7d128b7f771"
+  },
+  "GaussianModel/Foundations/Hecke/LFunctions/Poisson.lean": {
+    "upstream": "5747875b385b03ead338ebd6c407221591ea21b873247f948c59278524a74a17",
+    "port": "b4ffa4d1408e4b918c0fd0deb44b40585e3d7a70f570a6eba4da15115083eb5a"
+  },
+  "GaussianModel/Foundations/Hecke/LFunctions/RapidDecay.lean": {
+    "upstream": "65df9a66028ec5c995b8d3a07ea559d11c073c4827aff49a1a9c139e202a7030",
+    "port": "65df9a66028ec5c995b8d3a07ea559d11c073c4827aff49a1a9c139e202a7030"
+  },
+  "GaussianModel/Foundations/Ideles/Adeles.lean": {
+    "upstream": "8126ca9ffb12c3b7b51ca75eccf974324a01ac5d661bb93126193db69ee8332b",
+    "port": "8126ca9ffb12c3b7b51ca75eccf974324a01ac5d661bb93126193db69ee8332b"
+  },
+  "GaussianModel/Foundations/Ideles/ArchimedeanComponents.lean": {
+    "upstream": "92c6b05c7e789b2b0421def02821063120fc59b540abe93ec607c56bfdcb8c9c",
+    "port": "92c6b05c7e789b2b0421def02821063120fc59b540abe93ec607c56bfdcb8c9c"
+  },
+  "GaussianModel/Foundations/Ideles/Basic.lean": {
+    "upstream": "490f924d00ba6a3735ef9d05ad7f3a0160cdbdc8dfc1cc3e50609f1098d158ee",
+    "port": "490f924d00ba6a3735ef9d05ad7f3a0160cdbdc8dfc1cc3e50609f1098d158ee"
+  },
+  "GaussianModel/Foundations/Ideles/Boxes.lean": {
+    "upstream": "32421e0cd93341799c5150f2865db2be0f3a800d90de22e4bae3c496bb0a0ba6",
+    "port": "32421e0cd93341799c5150f2865db2be0f3a800d90de22e4bae3c496bb0a0ba6"
+  },
+  "GaussianModel/Foundations/Ideles/Defs.lean": {
+    "upstream": "a4e7ad8884ea855bc1c7ffc105dfe6bd331da9095b94b98611350873401fae82",
+    "port": "a4e7ad8884ea855bc1c7ffc105dfe6bd331da9095b94b98611350873401fae82"
+  },
+  "GaussianModel/Foundations/Ideles/FiniteCompletions.lean": {
+    "upstream": "9f17af22f579651a229e7ac0c98b16fc0773c8ddd4615301df0c1faea023cdfa",
+    "port": "9f17af22f579651a229e7ac0c98b16fc0773c8ddd4615301df0c1faea023cdfa"
+  },
+  "GaussianModel/Foundations/Ideles/Main.lean": {
+    "upstream": "7b0427a00e349c28b6a02a5c7251fa74677c367cc2507db30ce3fa646c20cef0",
+    "port": "202ca605739447d24546c3c591f1b290e83d946380c0bd7762f3fcb2917a8b7c"
+  },
+  "GaussianModel/Foundations/Ideles/Metric.lean": {
+    "upstream": "508a76da7fd1c7fa4d75ef4349bc06cbdae108a623026dc4ff502e23257bc23e",
+    "port": "508a76da7fd1c7fa4d75ef4349bc06cbdae108a623026dc4ff502e23257bc23e"
+  },
+  "GaussianModel/Foundations/Ideles/SiteEquidistribution.lean": {
+    "upstream": "7ff09878cb00eb818992327887219ecd2031d0038467b05708b7ea48e9f01cde",
+    "port": "7ff09878cb00eb818992327887219ecd2031d0038467b05708b7ea48e9f01cde"
+  },
+  "GaussianModel/Foundations/Ideles/TestFunctions.lean": {
+    "upstream": "a48d7f6e5f3bdf893fd9811f4c82656ca614cbe008a41aba776cb1245b53bd4c",
+    "port": "166d9ce86407c418373498f19e2947b7af4217f824a0dc0a103e641852363bba"
+  },
+  "GaussianModel/Foundations/Ideles/Volume.lean": {
+    "upstream": "fdb766e5669782e28cd4d7289f3fdc6d0812c6c4e110f5365cc5979f31f93b65",
+    "port": "1bdb394bb0dab2f35608f1919ab53e0b5bca34a2c095cc6d7b0f8032ecbaf0a7"
+  },
+  "GaussianModel/RankTwo/Automorphic/Adelic/Group.lean": {
+    "upstream": "9a5430ebb8368158e4cec711a401b11051f44c59f501b43db845ff9fa152fedb",
+    "port": "9a5430ebb8368158e4cec711a401b11051f44c59f501b43db845ff9fa152fedb"
+  },
+  "GaussianModel/RankTwo/Automorphic/Adelic/Ring.lean": {
+    "upstream": "2b5607eb07fdbb45d661eb5acdf618bcb4e3a2f0697ccd69d067f712b22253d0",
+    "port": "d9468456251783ea8a4e445ce0189739987ad30c17eb74ea8856b2ef0244b3b8"
+  },
+  "GaussianModel/RankTwo/Automorphic/Measure/Poisson/BasicFunctions.lean": {
+    "upstream": "b8b0ac1e475a18525ffbc1186015b6e4729cac98aeee8e8b35335f92e000d9e2",
+    "port": "b8b0ac1e475a18525ffbc1186015b6e4729cac98aeee8e8b35335f92e000d9e2"
+  },
+  "GaussianModel/RankTwo/Automorphic/Measure/Poisson/Defs.lean": {
+    "upstream": "47d3a98ac54d11f6c5251cdba715d64e5bf96dae4c9c2e3c906bcde22fb6e279",
+    "port": "47d3a98ac54d11f6c5251cdba715d64e5bf96dae4c9c2e3c906bcde22fb6e279"
+  },
+  "GaussianModel/RankTwo/Automorphic/Measure/Poisson/FourierSeries.lean": {
+    "upstream": "81a2f8bd5957f60eb8d098259f2c8acdddefb998c96247b5095c883b366ef23a",
+    "port": "8607053037091565d61ca6030cca1b325f0424348d0cfc8e68c85544b6a8753c"
+  },
+  "GaussianModel/RankTwo/Automorphic/Measure/Poisson/FundamentalDomain.lean": {
+    "upstream": "dcf17bb190e0b6cd7789f26d013f4bfcfd94af09344f6fa127a82ae878d2efed",
+    "port": "dcf17bb190e0b6cd7789f26d013f4bfcfd94af09344f6fa127a82ae878d2efed"
+  },
+  "GaussianModel/RankTwo/Automorphic/Measure/Poisson/MajorantEnvelope.lean": {
+    "upstream": "b9deca3069f2d679116c242e5639b3a99fc4868ce4c35e19c014cc992fbf43fa",
+    "port": "b9deca3069f2d679116c242e5639b3a99fc4868ce4c35e19c014cc992fbf43fa"
+  },
+  "GaussianModel/RankTwo/Automorphic/Measure/Poisson/ProductMeasure.lean": {
+    "upstream": "76439457f5afb509a3dc7a58c865eab7de7f72e7b369c0a33cdfaf61304aa6fd",
+    "port": "76439457f5afb509a3dc7a58c865eab7de7f72e7b369c0a33cdfaf61304aa6fd"
+  },
+  "GaussianModel/RankTwo/Automorphic/Measure/Poisson/RapidDecay.lean": {
+    "upstream": "05586b21a57f272e47557bf99ba437dea1442b248ee48b7b4ace776623c671fc",
+    "port": "05586b21a57f272e47557bf99ba437dea1442b248ee48b7b4ace776623c671fc"
+  },
+  "GaussianModel/RankTwo/Automorphic/Measure/Poisson/StandardCharacter.lean": {
+    "upstream": "75e6ebd0728af366004b33f245f42366fd49e58c7bede0ff7e7723a8ae2c3603",
+    "port": "75e6ebd0728af366004b33f245f42366fd49e58c7bede0ff7e7723a8ae2c3603"
+  },
+  "GaussianModel/RankTwo/Automorphic/Measure/Poisson/SummationFormula.lean": {
+    "upstream": "69db40d2b10dc3195ed94e61a028f3b19578a0e489b2919951a13168bb99a048",
+    "port": "258a2cf0a79d93c58c8f25599e477611847695a7a6948c22398665897b80d2d0"
+  },
+  "GaussianModel/RankTwo/Automorphic/WiltonBound/AdditiveCharacter.lean": {
+    "upstream": "ff1159a78b858704565708180de39116f3b55179f0aceda3e74e8d71c56016e0",
+    "port": "ff1159a78b858704565708180de39116f3b55179f0aceda3e74e8d71c56016e0"
+  },
+  "GaussianModel/RankTwo/Statement.lean": {
+    "upstream": "b93af076b273f2ae23d625c20e5258664d95893e595615882f555a89bce1bd42",
+    "port": "b93af076b273f2ae23d625c20e5258664d95893e595615882f555a89bce1bd42"
+  }
+}

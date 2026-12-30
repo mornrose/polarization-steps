@@ -1,0 +1,33 @@
+Polarization steps in Lean
+
+This distribution includes source from constantterm/gln, by the anonymous
+contributors to that project, at 9924a353b78b2920c20fdf585ae0e302d6206451.
+https://github.com/constantterm/gln
+The included upstream material is licensed under the Apache License 2.0.
+
+The 16 files under vendor/GaussianModel are a subset of that source.
+Four carry explicit compatibility edits documented in vendor/compat.patch.
+Polarization/Geometry/FourStep.lean, FourCost.lean, FourEnd.lean and Four.lean
+adapt the upstream PolarisationCost and DivisorPolynomials proofs. They
+replace the twelve-step construction with four transitions and retain an
+old-interface wrapper. These changes are local to this project.
+
+R11 adapts the selection argument in Primitive and DivisorPolynomials.
+It constructs the first four transitions and uses a weighted supremum
+to modify the last divisor. R09 generalizes the cap in ComplexClasses.
+
+The GLn Informalization Project, v0.2, and Joseph M. Shunia are credited in
+docs/PRIOR_ART.md for mathematical precedents. Their papers and scripts are
+not redistributed here.
+
+A human directed the project and selected the research questions. ChatGPT
+and OpenAI Codex contributed substantially to the mathematical exploration,
+the new Lean proofs and adaptations, verification runs, prior-work research
+and documentation. No independent human peer review or endorsement by any
+cited author is claimed.
+
+The optional Frame integration test includes 83 additional source files from
+the same upstream revision under integration/snapshot. Adaptations for Lean
+4.37.1 are provided separately in integration/lean-4.37.1.patch.
+integration/FrameFour.lean follows the interface of HodgeSign/Primitive.lean
+and substitutes a proof based on the new four-step selection theorem.

@@ -1,0 +1,66 @@
+{
+  "GaussianModel/AllRanks/HodgeSign/BoundedCombinations.lean": {
+    "upstream": "e48f50535fc6219421e8b414761c228a19aece007aad1173c22b40b6ec697156",
+    "vendored": "e48f50535fc6219421e8b414761c228a19aece007aad1173c22b40b6ec697156"
+  },
+  "GaussianModel/AllRanks/HodgeSign/BoundedFamilies.lean": {
+    "upstream": "797cecdab0036bd6e53fbb2ddcb6d13491167ede306f871ffa36ded0705620e9",
+    "vendored": "797cecdab0036bd6e53fbb2ddcb6d13491167ede306f871ffa36ded0705620e9"
+  },
+  "GaussianModel/AllRanks/HodgeSign/ClassRules.lean": {
+    "upstream": "dcbf3f5147856b3c65a46a802c8b1d7fb5375c644879364e73076efe790a118b",
+    "vendored": "dcbf3f5147856b3c65a46a802c8b1d7fb5375c644879364e73076efe790a118b"
+  },
+  "GaussianModel/AllRanks/HodgeSign/ComplexClasses.lean": {
+    "upstream": "652cebd3cd086cb52acfe8b832a37c4e1c180b4365471bcada6b544e88570c0f",
+    "vendored": "7391526be28f174209d92e6771b4c0d7e39ef88d3a958bb6902a552e7d822ed7"
+  },
+  "GaussianModel/AllRanks/HodgeSign/DivisorPolynomials.lean": {
+    "upstream": "b0fd92856903a7aac956128d262a578d60620da4c99f4273e55d879efc09d216",
+    "vendored": "b0fd92856903a7aac956128d262a578d60620da4c99f4273e55d879efc09d216"
+  },
+  "GaussianModel/AllRanks/HodgeSign/PolarisationCost.lean": {
+    "upstream": "149fce2557f0d3e0f812037a4c85da6aba21f1c39840c8db6fd4f6fc30c8021f",
+    "vendored": "341510019f6f1f81fcb86334f49c6116aab79e7231371ad75dc42537fd8fed9b"
+  },
+  "GaussianModel/AllRanks/HodgeSign/RegularDivisors.lean": {
+    "upstream": "493b16903152c9a77b604b5572e50779a35cd2e8765ca0c82af388f9e3696f04",
+    "vendored": "493b16903152c9a77b604b5572e50779a35cd2e8765ca0c82af388f9e3696f04"
+  },
+  "GaussianModel/AllRanks/Limit/BoundedFamilies.lean": {
+    "upstream": "1b750c14fec019c6b55cd454f97941c327a8a4bc632f62794b1b00ee53dc7993",
+    "vendored": "8ddc169c6093397362bab52b7d245800cef1908b35a09afb3293122aac5b5985"
+  },
+  "GaussianModel/AllRanks/Limit/BoundedSums.lean": {
+    "upstream": "ae9e007ead6e1a3ef5ba0acc8f67d9f3902c14fb0a024f8ea4cd0c123292c344",
+    "vendored": "ae9e007ead6e1a3ef5ba0acc8f67d9f3902c14fb0a024f8ea4cd0c123292c344"
+  },
+  "GaussianModel/AllRanks/Limit/ConvexDivisors.lean": {
+    "upstream": "d3fe0fa5b66689b659f05743a42809a449cb86878d5ef74de2225fae18c0aead",
+    "vendored": "d3fe0fa5b66689b659f05743a42809a449cb86878d5ef74de2225fae18c0aead"
+  },
+  "GaussianModel/AllRanks/Limit/Defs.lean": {
+    "upstream": "8fbb127f2236122b76ac3498de6d224ac2234d4b9192df495c5148c05b3c4910",
+    "vendored": "8fbb127f2236122b76ac3498de6d224ac2234d4b9192df495c5148c05b3c4910"
+  },
+  "GaussianModel/AllRanks/Limit/DivisorNorms.lean": {
+    "upstream": "c2a806da94ec1cfb00eeff6b50b25c2be270f6ff531c1f629c5c30f6a024aba5",
+    "vendored": "c2a806da94ec1cfb00eeff6b50b25c2be270f6ff531c1f629c5c30f6a024aba5"
+  },
+  "GaussianModel/AllRanks/Limit/DivisorSizes.lean": {
+    "upstream": "79e6f4d1123812549d9d3a420354a3e3768c69534bbff6c9fc1e22fcc259c3cb",
+    "vendored": "79e6f4d1123812549d9d3a420354a3e3768c69534bbff6c9fc1e22fcc259c3cb"
+  },
+  "GaussianModel/AllRanks/Limit/TameClasses.lean": {
+    "upstream": "1ceabb2cf8c5cd361b44778e6849b969c4517ed789d7270217602bdd94505384",
+    "vendored": "1ceabb2cf8c5cd361b44778e6849b969c4517ed789d7270217602bdd94505384"
+  },
+  "GaussianModel/AllRanks/Limit/TameDivisors.lean": {
+    "upstream": "668b78d56b50084c56e02f0b8aa61c54890caeb61cc0312eb39f412aebb987f3",
+    "vendored": "82b96c0fcd0dd86becceaa6098b09ff52a49e996c2831ff06276873662c1416d"
+  },
+  "GaussianModel/AllRanks/Limit/TameSeries.lean": {
+    "upstream": "970927826502d9cf1ffba1636ecc60fb30921e2ebea4c7997069e50e80c99a31",
+    "vendored": "970927826502d9cf1ffba1636ecc60fb30921e2ebea4c7997069e50e80c99a31"
+  }
+}
